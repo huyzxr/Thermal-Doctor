@@ -85,11 +85,19 @@ public final class ThermalEngine {
             "  pid=\"${p#/proc/}\"\n" +
             "  cmd=\"$(tr '\\0' ' ' < \"$p/cmdline\" 2>/dev/null | sed 's/ *$//')\"\n" +
             "  exe=\"$(readlink \"$p/exe\" 2>/dev/null || echo '')\"\n" +
-            "  case \"$cmd\" in *'/data/adb/modules/'*) echo \"$pid|CMD|$cmd\"; continue ;; esac\n" +
-            "  case \"$exe\" in *'/data/adb/modules/'*) echo \"$pid|EXE|$exe\" ;; esac\n" +
+            "  case \"$cmd\" in *'/data/adb/modules/'*) echo \"$pid|BOTH|${exe}|${cmd}\"; continue ;; esac\n" +
+            "  case \"$exe\" in *'/data/adb/modules/'*) echo \"$pid|BOTH|${exe}|${cmd}\" ;; esac\n" +
             "done\n" +
             "echo '@@THERMAL_DAEMON'\n" +
-            "ps -A -o PID,NAME,ARGS 2>/dev/null | grep -iE 'thermal-engine|thermal-service|mi_thermald|horae|thermalserviced' | grep -v grep | head -n 10\n" +
+            "for p in /proc/[0-9]*; do\n" +
+            "  c=\"$(tr '\\0' ' ' < \"$p/cmdline\" 2>/dev/null) $(cat \"$p/comm\" 2>/dev/null)\"\n" +
+            "  case \"$c\" in\n" +
+            "    *thermal-engine*|*thermal-service*|*thermal_service*|*mi_thermald*|*horae*|*thermalserviced*|*thermal-hal*|*thermald*)\n" +
+            "      echo \"${p#/proc/}|$c\"\n" +
+            "      break\n" +
+            "      ;;\n" +
+            "  esac\n" +
+            "done\n" +
             "echo '@@DEX2OAT'\n" +
             "ps -A -o PID,PCPU,NAME 2>/dev/null | grep -iE 'dex2oat|artd' | grep -v grep | head -n 8\n" +
             "echo '@@SS_THREADS'\n" +
@@ -486,6 +494,12 @@ public final class ThermalEngine {
                 }
             }
 
+            // Core multi-process root frameworks (Zygisk/LSPosed) intentionally spawn companion workers
+            Set<String> coreFrameworks = new HashSet<>();
+            Collections.addAll(coreFrameworks,
+                    "zygisksu", "rezygisk", "neozygisk", "zygisk_lsposed",
+                    "lsposed", "shamiko", "tricky_store", "hma_oss_zygisk");
+
             for (String modId : modNames.keySet()) {
                 JSONObject mo = new JSONObject();
                 int cnt = modTotalProcs.getOrDefault(modId, 0);
@@ -494,15 +508,16 @@ public final class ThermalEngine {
                 if (sm != null) {
                     for (int v : sm.values()) if (v > maxDup) maxDup = v;
                 }
+                boolean isCoreFw = coreFrameworks.contains(modId.toLowerCase(Locale.US));
                 mo.put("id", modId);
                 mo.put("name", modNames.get(modId));
                 mo.put("state", modState.get(modId));
                 mo.put("ver", modVer.get(modId));
                 mo.put("procCount", cnt);
-                mo.put("maxDup", maxDup);
+                mo.put("maxDup", isCoreFw ? Math.min(1, maxDup) : maxDup);
                 modulesArr.put(mo);
 
-                if (maxDup >= 2) {
+                if (!isCoreFw && maxDup >= 2) {
                     JSONObject pr = new JSONObject();
                     pr.put("modId", modId);
                     pr.put("modName", modNames.get(modId));

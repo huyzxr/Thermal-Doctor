@@ -59,7 +59,7 @@
     <!-- Eyebrow -->
     <rect x="78" y="14" width="376" height="34" rx="17" fill="url(#glass)" stroke="url(#rim)" stroke-width="1"/>
     <circle cx="98" cy="31" r="4.5" fill="#30d158"/>
-    <text x="112" y="35.5" fill="#eef4ff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13.5" font-weight="600">v1.0.1 · iOS 18/26 Liquid Glass · Android APK (91 KB)</text>
+    <text x="112" y="35.5" fill="#eef4ff" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="13.5" font-weight="600">v1.0.2 · iOS 18/26 Liquid Glass · Android APK (91 KB)</text>
 
     <!-- Title -->
     <text x="0" y="124" fill="url(#titleG)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="52" font-weight="800" letter-spacing="-1.4">Thermal Doctor</text>

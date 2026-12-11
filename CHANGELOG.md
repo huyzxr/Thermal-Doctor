@@ -1,5 +1,12 @@
 # Changelog — Thermal Doctor
 
+## v1.0.2 (2026-12-11) — False-Positive Fixes & Core Framework Protection
+- **Sửa lỗi báo nhầm trùng lặp trên Zygisk Next (`zygisksu`) và các khung nền Root đa tiến trình**:
+  - Đối chiếu đầy đủ cả `exe + cmdline` thay vì chỉ nhìn vào đường dẫn nhị phân `exe` (phân biệt rõ từng tiến trình companion hợp lệ của Zygisk Next / LSPosed / HMA-OSS).
+  - Đưa các khung nền cốt lõi (`zygisksu`, `rezygisk`, `neozygisk`, `zygisk_lsposed`, `hma_oss_zygisk`, `shamiko`, `tricky_store`) vào danh sách bảo vệ trong cả `ThermalEngine` và `FixExecutor` — tuyệt đối không báo nhầm hay cho tắt nhầm, trong khi vẫn bắt chính xác các module bị nhân bản thật do Soft Reboot (như `COPG x12`).
+- **Sửa lỗi nhận diện hụt Thermal Daemon trên Android Toybox**:
+  - Đọc trực tiếp `/proc/[0-9]*/cmdline` và `comm` (không còn bị cắt ngắn ở 80 ký tự như `ps -A -o`), nhận diện chính xác `thermal-engine-v2`, `android.hardware.thermal-service.qti`, `mi_thermald`, `horae` trên mọi ROM.
+
 ## v1.0.1 (2026-12-11) — Android 16 Stability Fix & Release
 - **Sửa lỗi crash khi khởi động trên Android 16 / OriginOS 6**:
   - Di chuyển lệnh đặt màu icon thanh trạng thái (`WindowInsetsController`) xuống chạy sau `setContentView()` trong `webView.post(...)` kèm lớp bảo vệ `try/catch` (khắc phục lỗi `NullPointerException` trên `PhoneWindow.getInsetsController()` khi `DecorView` chưa sẵn sàng).

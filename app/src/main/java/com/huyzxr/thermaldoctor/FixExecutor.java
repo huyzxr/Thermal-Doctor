@@ -62,38 +62,36 @@ public final class FixExecutor {
         }
     }
 
+    private static final Set<String> PROTECTED_MODS = new HashSet<>(Arrays.asList(
+            "zygisksu", "rezygisk", "neozygisk", "zygisk_lsposed",
+            "lsposed", "shamiko", "tricky_store", "hma_oss_zygisk"
+    ));
+
     /**
      * Kills duplicate daemon copies of a root module (e.g. stacked by Soft Reboots),
-     * keeping ONLY the newest process per unique executable/script signature.
+     * keeping ONLY the newest process per unique executable+cmdline signature.
      */
     private static JSONObject fixDedupModule(String modName) throws Exception {
         JSONObject res = new JSONObject();
-        if (!SAFE_MOD.matcher(modName).matches()) {
+        if (!SAFE_MOD.matcher(modName).matches() || PROTECTED_MODS.contains(modName.toLowerCase())) {
             res.put("ok", false);
-            res.put("code", "INVALID_ARG");
-            res.put("detail", "Invalid module name");
+            res.put("code", "PROTECTED_APP");
+            res.put("detail", "Protected core framework module: " + modName);
             return res;
         }
         String script =
                 "MOD='" + modName + "'\n" +
-                "KILLED=0\n" +
-                "KEPT=0\n" +
                 "TMP_LIST=''\n" +
                 "for p in /proc/[0-9]*; do\n" +
                 "  pid=\"${p#/proc/}\"\n" +
                 "  [ \"$pid\" = \"$$\" ] && continue\n" +
                 "  cmd=\"$(tr '\\0' ' ' < \"$p/cmdline\" 2>/dev/null | sed 's/ *$//')\"\n" +
                 "  exe=\"$(readlink \"$p/exe\" 2>/dev/null || echo '')\"\n" +
-                "  sig=''\n" +
-                "  case \"$cmd\" in\n" +
-                "    *\"/data/adb/modules/$MOD\"*) sig=\"CMD:$cmd\" ;;\n" +
-                "  esac\n" +
-                "  if [ -z \"$sig\" ]; then\n" +
-                "    case \"$exe\" in\n" +
-                "      *\"/data/adb/modules/$MOD\"*) sig=\"EXE:$exe\" ;;\n" +
-                "    esac\n" +
-                "  fi\n" +
-                "  [ -n \"$sig\" ] || continue\n" +
+                "  match=0\n" +
+                "  case \"$cmd\" in *\"/data/adb/modules/$MOD\"*) match=1 ;; esac\n" +
+                "  case \"$exe\" in *\"/data/adb/modules/$MOD\"*) match=1 ;; esac\n" +
+                "  [ \"$match\" = \"1\" ] || continue\n" +
+                "  sig=\"${exe}::${cmd}\"\n" +
                 "  st=\"$(awk '{print $22}' \"$p/stat\" 2>/dev/null || echo 0)\"\n" +
                 "  TMP_LIST=\"${TMP_LIST}${st}|${pid}|${sig}\n\"\n" +
                 "done\n" +

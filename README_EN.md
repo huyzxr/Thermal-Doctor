@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="Thermal Doctor v1.0.1 iOS Liquid Glass Banner" width="100%" />
+  <img src="assets/banner.svg" alt="Thermal Doctor v1.0.2 iOS Liquid Glass Banner" width="100%" />
 
   <br/><br/>
 
@@ -16,7 +16,7 @@
   <br/>
 
   **[🌐 Landing Page & Interactive 92°C Demo](https://huyzxr.github.io/Thermal-Doctor/)** ·
-  **[⬇️ Download APK v1.0.1 (91 KB)](https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.1/ThermalDoctor_v1.0.1_huyzxr.apk)** ·
+  **[⬇️ Download APK v1.0.2 (91 KB)](https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.2/ThermalDoctor_v1.0.2_huyzxr.apk)** ·
   **[📜 Changelog](CHANGELOG.md)**
 
 </div>
@@ -25,7 +25,7 @@
 
 ## Overview
 
-**Thermal Doctor v1.0.1** (`com.huyzxr.thermaldoctor`) is an ultra-lightweight (**91 KB**) native Android app built with an **iOS 18 / 26 Liquid Glass UI (Auto Light / Dark)**, **4 languages (`VI · EN · 中文 · RU`)**, and **0% background usage** — combining live CPU/GPU/Skin/Battery/Watt telemetry with an automated **10-Point Overheating Root-Cause Scanner** and **1-Tap Safe Fixes**.
+**Thermal Doctor v1.0.2** (`com.huyzxr.thermaldoctor`) is an ultra-lightweight (**91 KB**) native Android app built with an **iOS 18 / 26 Liquid Glass UI (Auto Light / Dark)**, **4 languages (`VI · EN · 中文 · RU`)**, and **0% background usage** — combining live CPU/GPU/Skin/Battery/Watt telemetry with an automated **10-Point Overheating Root-Cause Scanner** and **1-Tap Safe Fixes**.
 
 - **Dual Mode (Root + Non-Root Safe Mode)**: Automatically unlocks deep kernel/logcat/module checks & 1-tap fixes when granted Root (`su`), and degrades gracefully on unrooted devices using official Android `BatteryManager` & `PowerManager` Thermal APIs.
 - **0% Background Drain**: Zero background services; pauses sampling immediately on `onPause()`.
@@ -58,12 +58,12 @@
 
 ## Installation & Checksum
 
-1. Download **[ThermalDoctor_v1.0.1_huyzxr.apk](https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.1/ThermalDoctor_v1.0.1_huyzxr.apk)** (`91 KB`).
+1. Download **[ThermalDoctor_v1.0.2_huyzxr.apk](https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.2/ThermalDoctor_v1.0.2_huyzxr.apk)** (`91 KB`).
 2. Install on Android 8.0–16.
 3. Grant Root (optional) in **KernelSU / APatch / Magisk** and tap **"Diagnose Overheating Root Cause (10 Checks)"**.
 
 ```text
-SHA-256: 155bae271491b0eab303331470a3cacb4270eb5363a228bbb146a977240d14a4
+SHA-256: 37810cc63f5a60ed743f75cc5427ed46db4c1d783121fe29ad9b36f5dba8d870
 ```
 
 ---

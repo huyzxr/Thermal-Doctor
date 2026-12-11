@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="Thermal Doctor v1.0.1 iOS Liquid Glass Banner" width="100%" />
+  <img src="assets/banner.svg" alt="Thermal Doctor v1.0.2 iOS Liquid Glass Banner" width="100%" />
 
   <br/><br/>
 
@@ -16,7 +16,7 @@
   <br/>
 
   **[🌐 Trang Giới Thiệu & Thử Bắt Lỗi 92°C Trực Tiếp](https://huyzxr.github.io/Thermal-Doctor/)** ·
-  **[⬇️ Tải APK v1.0.1 (91 KB)](https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.1/ThermalDoctor_v1.0.1_huyzxr.apk)** ·
+  **[⬇️ Tải APK v1.0.2 (91 KB)](https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.2/ThermalDoctor_v1.0.2_huyzxr.apk)** ·
   **[📜 Changelog](CHANGELOG.md)**
 
 </div>
@@ -25,7 +25,7 @@
 
 ## Giới thiệu
 
-**Thermal Doctor v1.0.1** (`com.huyzxr.thermaldoctor`) là ứng dụng Android thuần siêu nhẹ (**91 KB**), thiết kế theo phong cách **iOS 18 / 26 Liquid Glass (Sáng / Tối tự động)**, đa ngôn ngữ (**VI · EN · 中文 · RU**), **0% chạy nền** — vừa giám sát trực tiếp nhiệt độ/xung nhịp/công suất, vừa **tự động chẩn đoán 10 lớp nguyên nhân gây nóng máy** và cung cấp **nút Sửa lỗi an toàn 1 chạm** ngay trong app.
+**Thermal Doctor v1.0.2** (`com.huyzxr.thermaldoctor`) là ứng dụng Android thuần siêu nhẹ (**91 KB**), thiết kế theo phong cách **iOS 18 / 26 Liquid Glass (Sáng / Tối tự động)**, đa ngôn ngữ (**VI · EN · 中文 · RU**), **0% chạy nền** — vừa giám sát trực tiếp nhiệt độ/xung nhịp/công suất, vừa **tự động chẩn đoán 10 lớp nguyên nhân gây nóng máy** và cung cấp **nút Sửa lỗi an toàn 1 chạm** ngay trong app.
 
 - **Hỗ trợ cả Root (`su`) lẫn Không Root**: Tự động bật quét sâu & sửa 1 chạm khi có Root (KernelSU / APatch / Magisk); tự hạ về Chế độ An toàn mượt mà nếu không cấp Root.
 - **0% hao pin nền**: Không có Service chạy ngầm, tự động tạm dừng đọc cảm biến ngay khi thu nhỏ hoặc thoát ứng dụng (`onPause()`).
@@ -60,12 +60,12 @@
 
 ## Cài đặt & Xác thực
 
-1. Tải **[ThermalDoctor_v1.0.1_huyzxr.apk](https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.1/ThermalDoctor_v1.0.1_huyzxr.apk)** (`91 KB`).
+1. Tải **[ThermalDoctor_v1.0.2_huyzxr.apk](https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.2/ThermalDoctor_v1.0.2_huyzxr.apk)** (`91 KB`).
 2. Cài đặt trực tiếp như ứng dụng Android bình thường (Android 8.0–16).
 3. Mở app → cấp quyền Root trong **KernelSU / APatch / Magisk** (tùy chọn) → bấm **"Chẩn đoán nguyên nhân nóng máy (10 lớp)"**.
 
 ```text
-SHA-256: 155bae271491b0eab303331470a3cacb4270eb5363a228bbb146a977240d14a4
+SHA-256: 37810cc63f5a60ed743f75cc5427ed46db4c1d783121fe29ad9b36f5dba8d870
 ```
 
 ### Hệ sinh thái tối ưu từ `@huyzxr`
