@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="1100" height="320">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f1b"/>
+      <stop offset="100%" stop-color="#11162a"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#60a5fa"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="320" rx="22" fill="url(#abg)" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="36" y="42" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="19" font-weight="750">Thermal Doctor v1.0.1 — Zero-Daemon Native Architecture (@huyzxr)</text>
+  <text x="36" y="64" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="12.5">91 KB pure Android SDK APK · Auto-pauses on onPause() · Supports Root (su) + Safe Non-Root Fallback</text>
+
+  <!-- Node 1: iOS Liquid Glass WebView -->
+  <g transform="translate(36, 94)">
+    <rect width="230" height="190" rx="18" fill="url(#card)" stroke="#0a84ff" stroke-opacity="0.55" stroke-width="1.3"/>
+    <rect x="14" y="14" width="202" height="28" rx="9" fill="#0a84ff" fill-opacity="0.22"/>
+    <text x="115" y="33" text-anchor="middle" fill="#64b5ff" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">1. MainActivity + WebView</text>
+    <text x="16" y="66" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">• iOS 18/26 Liquid Glass UI</text>
+    <text x="16" y="88" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">• Auto / Light / Dark Theme</text>
+    <text x="16" y="110" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">• 4 Languages (VI/EN/中文/RU)</text>
+    <text x="16" y="132" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">• Live Sparkline &amp; Health Ring</text>
+    <text x="16" y="156" fill="#4ade80" font-family="ui-monospace, monospace" font-size="11">onPause() → 0% background</text>
+  </g>
+
+  <line x1="266" y1="189" x2="306" y2="189" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Node 2: ThermalEngine -->
+  <g transform="translate(310, 94)">
+    <rect width="248" height="190" rx="18" fill="url(#card)" stroke="#bf5af2" stroke-opacity="0.55" stroke-width="1.3"/>
+    <rect x="14" y="14" width="220" height="28" rx="9" fill="#bf5af2" fill-opacity="0.22"/>
+    <text x="124" y="33" text-anchor="middle" fill="#ddb1ff" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">2. ThermalEngine (10 Checks)</text>
+    <text x="16" y="66" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">• Duplicate Root Module Daemons</text>
+    <text x="16" y="88" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">• Logcat / dumpsys Storm Rate</text>
+    <text x="16" y="110" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">• Runaway Apps &amp; system_server</text>
+    <text x="16" y="132" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">• Thermal Throttling &amp; Stuck Clocks</text>
+    <text x="16" y="154" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">• dmesg Crash-Loops &amp; dex2oat</text>
+    <text x="16" y="176" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10.5">Base64 UTF-8 JSON Bridge</text>
+  </g>
+
+  <line x1="558" y1="189" x2="598" y2="189" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Node 3: Dual Execution Layer -->
+  <g transform="translate(602, 94)">
+    <rect width="218" height="190" rx="18" fill="url(#card)" stroke="#ff9f0a" stroke-opacity="0.55" stroke-width="1.3"/>
+    <rect x="14" y="14" width="190" height="28" rx="9" fill="#ff9f0a" fill-opacity="0.22"/>
+    <text x="109" y="33" text-anchor="middle" fill="#ffc466" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">3. ShellRunner (Dual)</text>
+    <text x="16" y="68" fill="#4ade80" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Root Mode (su):</text>
+    <text x="16" y="88" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">/sys/class/thermal/*</text>
+    <text x="16" y="104" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">cpufreq · kgsl · top · logcat</text>
+    <text x="16" y="132" fill="#64b5ff" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">Non-Root Safe Mode:</text>
+    <text x="16" y="152" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">BatteryManager (W/mA/°C)</text>
+    <text x="16" y="168" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10.5">PowerManager Thermal API</text>
+  </g>
+
+  <line x1="820" y1="189" x2="860" y2="189" stroke="#60a5fa" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Node 4: FixExecutor -->
+  <g transform="translate(864, 94)">
+    <rect width="200" height="190" rx="18" fill="url(#card)" stroke="#30d158" stroke-opacity="0.55" stroke-width="1.3"/>
+    <rect x="14" y="14" width="172" height="28" rx="9" fill="#30d158" fill-opacity="0.22"/>
+    <text x="100" y="33" text-anchor="middle" fill="#70eb96" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">4. FixExecutor (Safe)</text>
+    <text x="16" y="66" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">✓ Dedup module daemons</text>
+    <text x="16" y="88" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">✓ Force-stop 3rd-party app</text>
+    <text x="16" y="110" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">✓ Reset stuck CPU/GPU</text>
+    <text x="16" y="132" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">✓ Cool boost &amp; clear logcat</text>
+    <text x="16" y="154" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="12">✓ Confirmed Full Reboot</text>
+    <text x="16" y="176" fill="#ff8a82" font-family="ui-monospace, monospace" font-size="10">Never disables thermal!</text>
+  </g>
+</svg>

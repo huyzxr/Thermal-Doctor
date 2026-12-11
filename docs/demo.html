@@ -1,0 +1,1950 @@
+<!doctype html>
+<html lang="vi" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Thermal Doctor v1.0.1 — Interactive iOS Liquid Glass Demo · @huyzxr</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --inset-top: 8px;
+      --inset-bottom: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+      --bg-base: #f2f2f7;
+      --mesh-1: rgba(0, 122, 255, 0.14);
+      --mesh-2: rgba(255, 149, 0, 0.11);
+      --mesh-3: rgba(175, 82, 222, 0.11);
+
+      --glass: rgba(255, 255, 255, 0.74);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-sub: rgba(118, 118, 128, 0.085);
+      --glass-border: rgba(255, 255, 255, 0.76);
+      --glass-rim: rgba(255, 255, 255, 0.94);
+      --nav-bg: rgba(248, 248, 252, 0.76);
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+      --label: #000000;
+      --label-2: rgba(60, 60, 67, 0.70);
+      --label-3: rgba(60, 60, 67, 0.44);
+      --sep: rgba(60, 60, 67, 0.14);
+      --track: rgba(120, 120, 128, 0.17);
+      --seg-bg: rgba(118, 118, 128, 0.13);
+      --seg-thumb: #ffffff;
+      --seg-shadow: 0 2px 7px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+
+      --blue: #007aff;
+      --blue-soft: rgba(0, 122, 255, 0.13);
+      --green: #34c759;
+      --green-soft: rgba(52, 199, 89, 0.14);
+      --indigo: #5856d6;
+      --purple: #af52de;
+      --purple-soft: rgba(175, 82, 222, 0.14);
+      --orange: #ff9500;
+      --orange-soft: rgba(255, 149, 0, 0.15);
+      --red: #ff3b30;
+      --red-soft: rgba(255, 59, 48, 0.13);
+      --teal: #30b0c7;
+      --graphite: #636366;
+
+      --toast-bg: rgba(28, 28, 30, 0.90);
+      --toast-fg: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="auto"] {
+        --bg-base: #000000;
+        --mesh-1: rgba(10, 132, 255, 0.22);
+        --mesh-2: rgba(255, 159, 10, 0.14);
+        --mesh-3: rgba(191, 90, 242, 0.18);
+
+        --glass: rgba(28, 28, 32, 0.70);
+        --glass-strong: rgba(38, 38, 44, 0.82);
+        --glass-sub: rgba(120, 120, 128, 0.18);
+        --glass-border: rgba(255, 255, 255, 0.11);
+        --glass-rim: rgba(255, 255, 255, 0.18);
+        --nav-bg: rgba(20, 20, 24, 0.76);
+        --shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+
+        --label: #ffffff;
+        --label-2: rgba(235, 235, 245, 0.70);
+        --label-3: rgba(235, 235, 245, 0.40);
+        --sep: rgba(84, 84, 88, 0.56);
+        --track: rgba(120, 120, 128, 0.32);
+        --seg-bg: rgba(118, 118, 128, 0.24);
+        --seg-thumb: rgba(99, 99, 106, 0.74);
+        --seg-shadow: 0 2px 8px rgba(0, 0, 0, 0.40), inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+
+        --blue: #0a84ff;
+        --blue-soft: rgba(10, 132, 255, 0.20);
+        --green: #30d158;
+        --green-soft: rgba(48, 209, 88, 0.18);
+        --indigo: #5e5ce6;
+        --purple: #bf5af2;
+        --purple-soft: rgba(191, 90, 242, 0.20);
+        --orange: #ff9f0a;
+        --orange-soft: rgba(255, 159, 10, 0.20);
+        --red: #ff453a;
+        --red-soft: rgba(255, 69, 58, 0.20);
+        --teal: #40c8e0;
+        --graphite: #8e8e93;
+
+        --toast-bg: rgba(46, 46, 52, 0.92);
+        --toast-fg: #ffffff;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-base: #000000;
+      --mesh-1: rgba(10, 132, 255, 0.22);
+      --mesh-2: rgba(255, 159, 10, 0.14);
+      --mesh-3: rgba(191, 90, 242, 0.18);
+
+      --glass: rgba(28, 28, 32, 0.70);
+      --glass-strong: rgba(38, 38, 44, 0.82);
+      --glass-sub: rgba(120, 120, 128, 0.18);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-rim: rgba(255, 255, 255, 0.18);
+      --nav-bg: rgba(20, 20, 24, 0.76);
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+
+      --label: #ffffff;
+      --label-2: rgba(235, 235, 245, 0.70);
+      --label-3: rgba(235, 235, 245, 0.40);
+      --sep: rgba(84, 84, 88, 0.56);
+      --track: rgba(120, 120, 128, 0.32);
+      --seg-bg: rgba(118, 118, 128, 0.24);
+      --seg-thumb: rgba(99, 99, 106, 0.74);
+      --seg-shadow: 0 2px 8px rgba(0, 0, 0, 0.40), inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+
+      --blue: #0a84ff;
+      --blue-soft: rgba(10, 132, 255, 0.20);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.18);
+      --indigo: #5e5ce6;
+      --purple: #bf5af2;
+      --purple-soft: rgba(191, 90, 242, 0.20);
+      --orange: #ff9f0a;
+      --orange-soft: rgba(255, 159, 10, 0.20);
+      --red: #ff453a;
+      --red-soft: rgba(255, 69, 58, 0.20);
+      --teal: #40c8e0;
+      --graphite: #8e8e93;
+
+      --toast-bg: rgba(46, 46, 52, 0.92);
+      --toast-fg: #ffffff;
+    }
+
+    :root[data-theme="light"] { color-scheme: light; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { background: var(--bg-base); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: calc(10px + var(--inset-top)) 15px calc(38px + var(--inset-bottom));
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(640px 440px at 14% -4%, var(--mesh-1), transparent 68%),
+        radial-gradient(520px 380px at 90% 10%, var(--mesh-2), transparent 65%),
+        radial-gradient(560px 420px at 50% 96%, var(--mesh-3), transparent 72%);
+      background-attachment: fixed;
+      color: var(--label);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.44;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+    /* Sticky Liquid Glass Top Bar */
+    .topbar {
+      position: sticky;
+      top: calc(8px + var(--inset-top));
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; padding-left: 3px; min-width: 0; }
+    .app-mark {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(145deg, #0a84ff 0%, #5e5ce6 54%, #ff5e3a 100%);
+      display: grid; place-items: center; color: #fff; flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(10, 132, 255, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .brand-name { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+    .top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .lang-bar { display: inline-flex; background: var(--seg-bg); padding: 2px; border-radius: 999px; gap: 1px; }
+    .lang-btn {
+      border: none; background: transparent; color: var(--label-2);
+      padding: 4px 7.5px; border-radius: 999px; font-family: inherit;
+      font-size: 11px; font-weight: 650; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--seg-thumb); color: var(--label); box-shadow: var(--seg-shadow); }
+
+    .icon-btn {
+      width: 28px; height: 28px; border: none; border-radius: 999px;
+      background: var(--seg-bg); color: var(--label);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.90); }
+
+    /* Hero Title */
+    .hero { padding: 4px 4px 0; display: flex; flex-direction: column; gap: 9px; }
+    .large-title {
+      margin: 0; font-size: 28px; font-weight: 760; letter-spacing: -0.03em; line-height: 1.12;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .ver-pill {
+      font-size: 11.5px; font-weight: 650; padding: 3px 9px; border-radius: 999px;
+      background: var(--blue-soft); color: var(--blue);
+    }
+    .sub-line { margin: 0; font-size: 12.8px; color: var(--label-2); }
+    .pill-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 620;
+      border: none; font-family: inherit; cursor: default; white-space: nowrap;
+    }
+    .pill.click { cursor: pointer; }
+    .pill.click:active { transform: scale(0.95); }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .pill.ok { background: var(--green-soft); color: var(--green); }
+    .pill.warn { background: var(--orange-soft); color: var(--orange); }
+    .pill.danger { background: var(--red-soft); color: var(--red); }
+    .pill.accent { background: var(--blue-soft); color: var(--blue); }
+    .pill.purple { background: var(--purple-soft); color: var(--purple); }
+    .pill.nodot::before { display: none; }
+
+    /* Sections & Liquid Glass Cards */
+    .sec { display: flex; flex-direction: column; gap: 8px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 13px; gap: 8px; }
+    .sec-title { margin: 0; font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.035em; color: var(--label-2); }
+    .sec-meta { font-size: 11.5px; color: var(--label-3); font-variant-numeric: tabular-nums; }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 0.5px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+      overflow: hidden;
+    }
+    .glass-pad { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Hero Health Widget */
+    .health-grid { display: grid; grid-template-columns: 118px 1fr; gap: 14px; align-items: center; }
+    .big-ring-wrap { position: relative; width: 114px; height: 114px; display: grid; place-items: center; margin: 0 auto; }
+    .big-ring-svg { width: 114px; height: 114px; transform: rotate(-90deg); }
+    .big-ring-track { fill: none; stroke: var(--track); stroke-width: 9; }
+    .big-ring-fill {
+      fill: none; stroke: var(--green); stroke-width: 9; stroke-linecap: round;
+      stroke-dasharray: 289.03; stroke-dashoffset: 289.03;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.32, 0.72, 0, 1), stroke 0.25s ease;
+    }
+    .big-ring-fill.warn { stroke: var(--orange); }
+    .big-ring-fill.danger { stroke: var(--red); }
+    .ring-center { position: absolute; text-align: center; }
+    .ring-score { font-size: 27px; font-weight: 780; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .ring-lbl { font-size: 10.5px; color: var(--label-2); font-weight: 600; margin-top: 3px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi {
+      background: var(--glass-sub); border-radius: 15px; padding: 9px 11px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .kpi-k { font-size: 11px; color: var(--label-2); font-weight: 560; }
+    .kpi-v { font-size: 17px; font-weight: 740; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+    .kpi-v.ok { color: var(--green); }
+    .kpi-v.warn { color: var(--orange); }
+    .kpi-v.danger { color: var(--red); }
+    .kpi-sub { font-size: 10.5px; color: var(--label-3); font-variant-numeric: tabular-nums; }
+
+    /* Live Temperature Sparkline */
+    .chart-box {
+      background: var(--glass-sub);
+      border-radius: 16px;
+      padding: 10px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--label-2); }
+    .chart-legend { display: flex; gap: 10px; font-weight: 600; }
+    .lg-dot { display: inline-flex; align-items: center; gap: 4px; }
+    .lg-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .spark-svg { width: 100%; height: 68px; display: block; overflow: visible; }
+
+    /* Primary Scan CTA */
+    .scan-btn {
+      width: 100%; padding: 14px 18px; border: none; border-radius: 18px;
+      background: linear-gradient(180deg, #1b8cff 0%, var(--blue) 100%);
+      color: #ffffff; font-family: inherit; font-size: 15px; font-weight: 680;
+      letter-spacing: -0.015em; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      box-shadow: 0 9px 24px rgba(0, 122, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+    }
+    .scan-btn:active { transform: scale(0.975); }
+    .scan-btn:disabled { opacity: 0.62; cursor: not-allowed; }
+
+    .scan-status {
+      display: none; align-items: center; gap: 10px;
+      padding: 11px 13px; border-radius: 14px; background: var(--blue-soft); color: var(--blue);
+      font-size: 12.8px; font-weight: 600;
+    }
+    .scan-status.show { display: flex; }
+
+    /* Diagnosis Issue Cards */
+    .issues-list { display: flex; flex-direction: column; gap: 11px; }
+    .issue-card {
+      background: var(--glass);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 0.5px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+      padding: 15px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      border-left: 4px solid var(--blue);
+    }
+    .issue-card.critical { border-left-color: var(--red); }
+    .issue-card.warn { border-left-color: var(--orange); }
+    .issue-card.ok { border-left-color: var(--green); }
+    .issue-card.info { border-left-color: var(--blue); }
+
+    .issue-top { display: flex; align-items: flex-start; gap: 11px; }
+    .ic-sq {
+      width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+      color: #fff; flex-shrink: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .ic-red { background: linear-gradient(145deg, #ff5e57, #ff3b30); }
+    .ic-orange { background: linear-gradient(145deg, #ffad33, #ff8800); }
+    .ic-green { background: linear-gradient(145deg, #4cd964, #28b84c); }
+    .ic-blue { background: linear-gradient(145deg, #2196ff, #007aff); }
+    .ic-purple { background: linear-gradient(145deg, #c66ef5, #9f42d4); }
+    .ic-teal { background: linear-gradient(145deg, #4dd0e1, #00a8c6); }
+    .ic-indigo { background: linear-gradient(145deg, #6e6ce8, #5856d6); }
+    .ic-graphite { background: linear-gradient(145deg, #8e8e93, #636366); }
+
+    .issue-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .issue-title { font-size: 14.8px; font-weight: 700; letter-spacing: -0.015em; }
+    .issue-ev {
+      display: inline-block; margin-top: 4px; font-family: var(--font-mono); font-size: 11.2px;
+      padding: 3px 8px; border-radius: 8px; background: var(--glass-sub); color: var(--label);
+      word-break: break-word;
+    }
+    .issue-block {
+      background: var(--glass-sub); border-radius: 14px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 6px; font-size: 12.8px; line-height: 1.46;
+    }
+    .issue-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--label-2); }
+    .fix-btn {
+      align-self: flex-start; border: none; padding: 9px 15px; border-radius: 999px;
+      background: var(--blue); color: #fff; font-family: inherit; font-size: 13px; font-weight: 650;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 5px 16px rgba(0, 122, 255, 0.28);
+    }
+    .fix-btn.red { background: var(--red); box-shadow: 0 5px 16px rgba(255, 59, 48, 0.28); }
+    .fix-btn.orange { background: var(--orange); box-shadow: 0 5px 16px rgba(255, 149, 0, 0.28); }
+    .fix-btn:active { transform: scale(0.96); }
+    .fix-btn:disabled { opacity: 0.5; }
+
+    /* Grouped Telemetry Rows */
+    .row-item { padding: 13px 16px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+    .row-item + .row-item::before {
+      content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 0.5px; background: var(--sep);
+    }
+    .row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .row-title { font-size: 14px; font-weight: 650; letter-spacing: -0.015em; }
+    .row-val { font-size: 12.5px; color: var(--label-2); font-variant-numeric: tabular-nums; text-align: right; }
+    .row-val strong { color: var(--label); font-weight: 680; }
+
+    .bar-track { width: 100%; height: 6.5px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .bar-fill {
+      height: 100%; width: 0%; border-radius: 999px; background: var(--blue);
+      transition: width 0.4s cubic-bezier(0.32, 0.72, 0, 1), background 0.25s ease;
+    }
+    .bar-fill.ok { background: var(--green); }
+    .bar-fill.warn { background: var(--orange); }
+    .bar-fill.danger { background: var(--red); }
+    .bar-fill.purple { background: var(--purple); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11.3px; color: var(--label-2); background: var(--glass-sub);
+      border-radius: 9px; padding: 3.5px 8px; font-variant-numeric: tabular-nums;
+    }
+    .chip strong { color: var(--label); font-weight: 620; }
+
+    /* Process Rows */
+    .proc-row {
+      padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      position: relative;
+    }
+    .proc-row + .proc-row::before {
+      content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 0.5px; background: var(--sep);
+    }
+    .proc-info { min-width: 0; flex: 1; }
+    .proc-name {
+      font-size: 13.3px; font-weight: 620; font-family: var(--font-mono);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .proc-meta { font-size: 11.3px; color: var(--label-2); font-variant-numeric: tabular-nums; }
+    .proc-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .cpu-badge {
+      font-size: 12px; font-weight: 720; padding: 3.5px 8.5px; border-radius: 999px;
+      background: var(--glass-sub); font-variant-numeric: tabular-nums;
+    }
+    .cpu-badge.hot { background: var(--red-soft); color: var(--red); }
+    .cpu-badge.warm { background: var(--orange-soft); color: var(--orange); }
+    .mini-stop {
+      border: none; padding: 5px 10px; border-radius: 999px; background: var(--red-soft); color: var(--red);
+      font-family: inherit; font-size: 11.5px; font-weight: 650; cursor: pointer;
+    }
+    .mini-stop:active { transform: scale(0.94); }
+
+    /* Quick Actions Grid */
+    .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .tool-btn {
+      display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 7px;
+      padding: 13px; border-radius: 18px; border: 0.5px solid var(--glass-border);
+      background: var(--glass-sub); color: var(--label); font-family: inherit; cursor: pointer;
+    }
+    .tool-btn:active { transform: scale(0.97); }
+    .tool-btn.danger { background: var(--red-soft); border-color: rgba(255, 59, 48, 0.22); }
+    .tool-btn .tm { font-size: 13.3px; font-weight: 650; letter-spacing: -0.015em; }
+    .tool-btn .ts { font-size: 11.3px; color: var(--label-2); line-height: 1.32; }
+
+    /* Disclosures */
+    details.disc summary {
+      cursor: pointer; list-style: none; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; user-select: none;
+    }
+    details.disc summary::-webkit-details-marker { display: none; }
+    .disc-left { display: flex; align-items: center; gap: 11px; font-size: 14.5px; font-weight: 620; }
+    .disc-chev { color: var(--label-3); transition: transform 0.22s ease; flex-shrink: 0; }
+    details.disc[open] .disc-chev { transform: rotate(90deg); }
+    .disc-body { border-top: 0.5px solid var(--sep); padding: 12px 16px 15px; }
+
+    .zone-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .zone-item {
+      background: var(--glass-sub); border-radius: 12px; padding: 8px 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .zone-k { font-size: 11px; font-family: var(--font-mono); color: var(--label-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .zone-v { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+
+    /* iOS Modal Sheet for Reboot Confirm */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 900; background: rgba(0, 0, 0, 0.44);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.show { display: flex; }
+    .ios-alert {
+      width: 100%; max-width: 320px; border-radius: 26px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: 0.5px solid var(--glass-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      overflow: hidden; text-align: center;
+    }
+    .ios-alert-body { padding: 20px 18px 16px; }
+    .ios-alert-body h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+    .ios-alert-body p { margin: 0; font-size: 13px; color: var(--label-2); line-height: 1.45; }
+    .ios-alert-btns { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.5px solid var(--sep); }
+    .ios-alert-btns button {
+      border: none; background: transparent; padding: 13px 10px; font-family: inherit;
+      font-size: 15.5px; font-weight: 600; cursor: pointer; color: var(--blue);
+    }
+    .ios-alert-btns button + button { border-left: 0.5px solid var(--sep); color: var(--red); font-weight: 700; }
+
+    /* Dynamic Island Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(20px + var(--inset-bottom));
+      transform: translateX(-50%) translateY(20px) scale(0.95);
+      background: var(--toast-bg); color: var(--toast-fg);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 560;
+      opacity: 0; pointer-events: none; transition: all 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+      max-width: 90vw; text-align: center; z-index: 999; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.30);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+    .spin { animation: spin360 0.8s linear infinite; }
+    @keyframes spin360 { to { transform: rotate(360deg); } }
+
+    @media (max-width: 400px) {
+      .health-grid { grid-template-columns: 1fr; }
+      .tool-grid, .zone-grid { grid-template-columns: 1fr; }
+      .brand-name { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- FLOATING LIQUID GLASS TOP BAR -->
+    <nav class="topbar">
+      <div class="brand">
+        <div class="app-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+        </div>
+        <span class="brand-name">Thermal Doctor</span>
+      </div>
+      <div class="top-right">
+        <div class="lang-bar">
+          <button class="lang-btn" data-lang="vi" type="button">VI</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="zh" type="button">中文</button>
+          <button class="lang-btn" data-lang="ru" type="button">RU</button>
+        </div>
+        <button id="btnTheme" class="icon-btn" type="button" aria-label="Theme"></button>
+      </div>
+    </nav>
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <h1 class="large-title">Thermal Doctor <span class="ver-pill">v1.0.1</span></h1>
+      <p id="devSub" class="sub-line">… · @huyzxr</p>
+      <div class="pill-row">
+        <button id="rootPill" class="pill warn click" type="button">Root: …</button>
+        <span id="livePill" class="pill ok click" role="button" tabindex="0">Live 2.5s: ON</span>
+        <span class="pill accent nodot" data-i18n="zeroBg">0% chạy nền</span>
+      </div>
+    </header>
+
+    <!-- THERMAL HEALTH HERO CARD + LIVE SPARKLINE -->
+    <section class="sec">
+      <div class="glass glass-pad">
+        <div class="health-grid">
+          <div class="big-ring-wrap">
+            <svg class="big-ring-svg" viewBox="0 0 114 114">
+              <circle class="big-ring-track" cx="57" cy="57" r="46" />
+              <circle id="healthRing" class="big-ring-fill" cx="57" cy="57" r="46" />
+            </svg>
+            <div class="ring-center">
+              <div id="healthScore" class="ring-score">--</div>
+              <div id="healthLbl" class="ring-lbl" data-i18n="healthLbl">Sức khỏe nhiệt</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="kpi-k" data-i18n="kCpuPeak">CPU Cao nhất</span>
+              <span id="kpiCpu" class="kpi-v">--°C</span>
+              <span id="kpiCpuAvg" class="kpi-sub">Avg --°C</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-k" data-i18n="kShell">Vỏ máy / GPU</span>
+              <span id="kpiShell" class="kpi-v">--°C</span>
+              <span id="kpiGpuT" class="kpi-sub">GPU --°C</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-k" data-i18n="kBat">Nhiệt độ Pin</span>
+              <span id="kpiBat" class="kpi-v">--°C</span>
+              <span id="kpiBatSub" class="kpi-sub">--% · --V</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-k" data-i18n="kPower">Công suất</span>
+              <span id="kpiPower" class="kpi-v">-- W</span>
+              <span id="kpiMa" class="kpi-sub">-- mA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time Sparkline -->
+        <div class="chart-box">
+          <div class="chart-head">
+            <span data-i18n="chartTitle">Biểu đồ nhiệt độ trực tiếp</span>
+            <div class="chart-legend">
+              <span class="lg-dot" style="color:var(--orange);">CPU</span>
+              <span class="lg-dot" style="color:var(--blue);" data-i18n="lgBat">Pin</span>
+            </div>
+          </div>
+          <svg id="sparkSvg" class="spark-svg" viewBox="0 0 320 68" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="cpuGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff9500" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#ff9500" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <path id="cpuArea" fill="url(#cpuGrad)" d="" />
+            <polyline id="cpuLine" fill="none" stroke="var(--orange)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="" />
+            <polyline id="batLine" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="" />
+          </svg>
+        </div>
+
+        <!-- DEEP DIAGNOSIS CTA -->
+        <button id="btnScan" class="scan-btn" type="button">
+          <svg id="scanIco" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 8v6M8 11h6"/></svg>
+          <span data-i18n="btnScan">Chẩn đoán nguyên nhân nóng máy (10 lớp)</span>
+        </button>
+        <div id="scanStatus" class="scan-status">
+          <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+          <span data-i18n="scanning">Đang quét tiến trình ăn CPU, module trùng lặp, spam logcat, dmesg &amp; xung nhịp…</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAGNOSIS RESULTS SECTION -->
+    <section id="diagSection" class="sec" style="display:none;">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="diagTitle">Kết quả chẩn đoán &amp; Cách sửa</h2>
+        <span id="diagMeta" class="sec-meta"></span>
+      </div>
+      <div id="issuesList" class="issues-list"></div>
+    </section>
+
+    <!-- LIVE CPU / GPU / SYSTEM TELEMETRY -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="hwTitle">Phần cứng &amp; Xung nhịp trực tiếp</h2>
+        <span id="uptimeMeta" class="sec-meta"></span>
+      </div>
+      <div class="glass">
+        <div id="cpuClustersWrap"></div>
+        <div class="row-item" id="gpuRow" style="display:none;">
+          <div class="row-head">
+            <div class="row-left">
+              <span class="ic-sq ic-purple" style="width:26px;height:26px;border-radius:7.5px;" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+              </span>
+              <span class="row-title">GPU Adreno</span>
+            </div>
+            <span class="row-val"><strong id="gpuCur">--</strong> / <span id="gpuMax">--</span> MHz</span>
+          </div>
+          <div class="bar-track"><div id="gpuBar" class="bar-fill purple"></div></div>
+          <div class="chips">
+            <span class="chip">Idle: <strong id="gpuIdle">--</strong></span>
+            <span class="chip">no_nap: <strong id="gpuNoNap">--</strong></span>
+            <span class="chip">bus_split: <strong id="gpuBus">--</strong></span>
+            <span class="chip">Thermal Lvl: <strong id="gpuThermLvl">--</strong></span>
+          </div>
+        </div>
+        <div class="row-item">
+          <div class="row-head">
+            <div class="row-left">
+              <span class="ic-sq ic-teal" style="width:26px;height:26px;border-radius:7.5px;" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              <span class="row-title" data-i18n="sysLoadTitle">Tải hệ thống &amp; RAM</span>
+            </div>
+            <span class="row-val"><strong id="ramTxt">--</strong> (<span id="ramPct">0%</span>)</span>
+          </div>
+          <div class="bar-track"><div id="ramBar" class="bar-fill"></div></div>
+          <div class="chips">
+            <span class="chip">Load: <strong id="loadTxt">--</strong></span>
+            <span class="chip"><span data-i18n="osTherm">Nhiệt Android</span>: <strong id="osThermTxt">--</strong></span>
+            <span class="chip" id="headroomChip" style="display:none;">Headroom: <strong id="headroomTxt">--</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE TOP CPU PROCESSES -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="procsTitle">Tiến trình dùng CPU nhiều nhất</h2>
+        <span id="procsMeta" class="sec-meta"></span>
+      </div>
+      <div id="procsCard" class="glass">
+        <div class="proc-row"><span class="proc-meta" data-i18n="procsHint">Bấm "Chẩn đoán" để đo chính xác % CPU từng tiến trình và dừng app bất thường.</span></div>
+      </div>
+    </section>
+
+    <!-- QUICK COOLING & RECOVERY TOOLS -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="toolsTitle">Công cụ hạ nhiệt &amp; Sửa nhanh (An toàn)</h2>
+      </div>
+      <div class="glass glass-pad">
+        <div class="tool-grid">
+          <button id="btnCoolBoost" class="tool-btn" type="button">
+            <span class="ic-sq ic-blue" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+            </span>
+            <span class="tm" data-i18n="tCool">Làm mát nhanh</span>
+            <span class="ts" data-i18n="tCoolSub">Dọn app đệm nền &amp; giải phóng cache RAM</span>
+          </button>
+
+          <button id="btnResetClocks" class="tool-btn" type="button">
+            <span class="ic-sq ic-green" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </span>
+            <span class="tm" data-i18n="tClocks">Đặt lại xung CPU/GPU</span>
+            <span class="ts" data-i18n="tClocksSub">Gỡ kẹt xung nghỉ, tắt force_no_nap, idle=80ms</span>
+          </button>
+
+          <button id="btnClearLogcat" class="tool-btn" type="button">
+            <span class="ic-sq ic-orange" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </span>
+            <span class="tm" data-i18n="tLog">Xóa bộ đệm Logcat</span>
+            <span class="ts" data-i18n="tLogSub">Giảm tải cho logd khi log hệ thống bị spam</span>
+          </button>
+
+          <button id="btnFullReboot" class="tool-btn danger" type="button">
+            <span class="ic-sq ic-red" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+            </span>
+            <span class="tm" style="color:var(--red);" data-i18n="tReboot">Khởi động lại đầy đủ</span>
+            <span class="ts" data-i18n="tRebootSub">Full Reboot sạch tiến trình (không Soft Reboot)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCLOSURES: THERMAL ZONES & ROOT MODULES -->
+    <section class="sec">
+      <div class="glass">
+        <details class="disc">
+          <summary>
+            <span class="disc-left">
+              <span class="ic-sq ic-orange" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+              </span>
+              <span data-i18n="zonesTitle">Tất cả cảm biến nhiệt độ</span>
+            </span>
+            <svg class="disc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </summary>
+          <div class="disc-body">
+            <div id="zonesGrid" class="zone-grid"></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="glass">
+        <details class="disc">
+          <summary>
+            <span class="disc-left">
+              <span class="ic-sq ic-indigo" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </span>
+              <span data-i18n="modsTitle">Module Root &amp; Tiến trình nền</span>
+            </span>
+            <svg class="disc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+          </summary>
+          <div class="disc-body" id="modsWrap">
+            <div class="proc-meta" data-i18n="modsHint">Bấm "Chẩn đoán" để quét toàn bộ module Root và số tiến trình nền của từng module.</div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <!-- iOS REBOOT CONFIRMATION MODAL -->
+  <div id="rebootModal" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="ios-alert">
+      <div class="ios-alert-body">
+        <h3 data-i18n="rbTitle">Khởi động lại đầy đủ?</h3>
+        <p data-i18n="rbMsg">Máy sẽ khởi động lại hoàn toàn (Full Reboot) để dọn sạch các tiến trình trùng lặp và giải phóng hệ thống. Hãy lưu công việc trước khi tiếp tục.</p>
+      </div>
+      <div class="ios-alert-btns">
+        <button id="rbCancel" type="button" data-i18n="cancel">Hủy</button>
+        <button id="rbConfirm" type="button" data-i18n="confirmRb">Khởi động lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const RING_C = 2 * Math.PI * 46;
+    const cpuHistory = [];
+    const batHistory = [];
+    let cbSeq = 0;
+    const pendingCbs = {};
+    let liveEnabled = true;
+    let appVisible = true;
+    let liveTimer = null;
+    let lastLive = null;
+    let lastDiag = null;
+    let busyScan = false;
+
+    const I18N = {
+      vi: {
+        zeroBg: "0% chạy nền",
+        rootOn: "Root: Đã cấp (Quét sâu)",
+        rootOff: "Không Root · Chạm để thử lại",
+        liveOn: "Đo 2.5s: Bật",
+        liveOff: "Đo 2.5s: Tạm dừng",
+        healthLbl: "Điểm nhiệt",
+        kCpuPeak: "CPU Cao nhất",
+        kShell: "Vỏ máy / GPU",
+        kBat: "Nhiệt độ Pin",
+        kPower: "Công suất",
+        chartTitle: "Biểu đồ nhiệt độ trực tiếp",
+        lgBat: "Pin",
+        btnScan: "Chẩn đoán nguyên nhân nóng máy (10 lớp)",
+        scanning: "Đang quét tiến trình ăn CPU, module trùng lặp, spam logcat, dmesg & xung nhịp…",
+        diagTitle: "Kết quả chẩn đoán & Cách sửa",
+        hwTitle: "Phần cứng & Xung nhịp trực tiếp",
+        sysLoadTitle: "Tải hệ thống & RAM",
+        osTherm: "Nhiệt Android",
+        procsTitle: "Tiến trình dùng CPU nhiều nhất",
+        procsHint: "Bấm \"Chẩn đoán\" để đo chính xác % CPU từng tiến trình và dừng app bất thường.",
+        toolsTitle: "Công cụ hạ nhiệt & Sửa nhanh (An toàn)",
+        tCool: "Làm mát nhanh", tCoolSub: "Dọn app đệm nền & giải phóng cache RAM",
+        tClocks: "Đặt lại xung CPU/GPU", tClocksSub: "Gỡ kẹt xung nghỉ, tắt force_no_nap, idle=80ms",
+        tLog: "Xóa bộ đệm Logcat", tLogSub: "Giảm tải cho logd khi log hệ thống bị spam",
+        tReboot: "Khởi động lại đầy đủ", tRebootSub: "Full Reboot sạch tiến trình (không Soft Reboot)",
+        zonesTitle: "Tất cả cảm biến nhiệt độ",
+        modsTitle: "Module Root & Tiến trình nền",
+        modsHint: "Bấm \"Chẩn đoán\" để quét toàn bộ module Root và số tiến trình nền của từng module.",
+        rbTitle: "Khởi động lại đầy đủ?",
+        rbMsg: "Máy sẽ khởi động lại hoàn toàn (Full Reboot) để dọn sạch các tiến trình trùng lặp và giải phóng hệ thống.",
+        cancel: "Hủy", confirmRb: "Khởi động lại",
+        whyLbl: "Nguyên nhân gây nóng", fixLbl: "Cách khắc phục",
+        sevCrit: "NGUY HIỂM", sevWarn: "CẢNH BÁO", sevInfo: "THÔNG TIN", sevOk: "ỔN ĐỊNH",
+        throttled: "Đang bóp xung",
+        stopBtn: "Dừng app",
+        chargingWord: "Đang sạc", dischargingWord: "Dùng pin", fullWord: "Đầy pin",
+        osThermLvls: ["Mát", "Nhẹ", "Trung bình", "Nặng", "Rất nóng", "Nguy hiểm", "Ngắt máy"],
+        themeNames: { auto: "Giao diện: Tự động", light: "Giao diện: iOS Sáng", dark: "Giao diện: iOS Tối" },
+        fixBtns: {
+          dedup_module: "Dọn các bản trùng ngay",
+          force_stop: "Buộc dừng app này",
+          reset_clocks: "Khôi phục xung chuẩn mát",
+          cool_boost: "Làm mát & Dọn nền ngay",
+          clear_logcat: "Xóa bộ đệm Logcat"
+        },
+        fixMsgs: {
+          NO_ROOT: "Tính năng sửa 1 chạm cần cấp quyền Root (su) cho Thermal Doctor.",
+          DEDUP_OK: r => `Đã tắt ${r.killed} tiến trình trùng lặp của ${r.module} (giữ lại ${r.kept} bản mới nhất)!`,
+          FORCE_STOP_OK: r => `Đã buộc dừng an toàn ứng dụng ${r.pkg}.`,
+          PROTECTED_APP: "Không thể buộc dừng tiến trình hệ thống quan trọng.",
+          CLOCKS_RESET_OK: r => `Đã khôi phục ${r.fixed} thông số xung CPU/GPU về chuẩn mát.`,
+          COOL_BOOST_OK: "Đã dọn app đệm nền & giải phóng cache RAM sạch!",
+          LOGCAT_CLEARED: "Đã xóa sạch bộ đệm logcat giảm tải cho logd.",
+          REBOOTING: "Đang khởi động lại đầy đủ…"
+        },
+        issues: {
+          DUP_MODULE_DAEMON: p => ({
+            t: `Module Root "${p.modName || p.modId}" bị nhân bản ${p.copies} lần!`,
+            why: `Phát hiện ${p.totalProcs} tiến trình trùng lặp của module "${p.modId}" đang chạy song song. Lỗi này xảy ra khi bạn dùng Khởi động lại mềm (Soft Reboot) nhiều lần làm script khởi chạy lại mà không tắt bản cũ, gây quá tải CPU/system_server nghiêm trọng.`,
+            fix: `1) Bấm nút "Dọn các bản trùng ngay" bên dưới để tắt nóng các bản thừa lập tức.\n2) Nên Khởi động lại đầy đủ (Full Reboot — không dùng Soft Reboot) hoặc gỡ module "${p.modId}" nếu không cần thiết.`
+          }),
+          LOGCAT_STORM: p => ({
+            t: `Bão spam nhật ký hệ thống (${p.tag})`,
+            why: `Dịch vụ logd và system_server đang bị gọi liên tục với tần suất ~${p.lps} dòng/giây (riêng "${p.tag}" chiếm ${p.count}/${p.total} dòng gần nhất). Nếu là "dumpsys", thường do một module/app chạy ngầm gọi soi cửa sổ liên tục gây nóng CPU và hao pin rất mạnh.`,
+            fix: `1) Kiểm tra ngay thẻ Module trùng lặp hoặc Top tiến trình ở trên để tìm nguồn gọi "${p.tag}".\n2) Bấm xóa bộ đệm logcat và Khởi động lại đầy đủ sau khi xử lý module/app gây spam.`
+          }),
+          RUNAWAY_USER_APP: p => ({
+            t: `Ứng dụng "${p.pkg}" đang ăn ${p.cpu}% CPU!`,
+            why: `Tiến trình này đang chiếm tải CPU cao kéo dài (PID ${p.pid}), làm kéo xung CPU lên mức cao và sinh nhiệt nhanh.`,
+            fix: `1) Nếu bạn không đang mở trực tiếp ứng dụng này, bấm "Buộc dừng app này" ngay bên dưới.\n2) Nếu vừa mới xóa biên dịch ART hoặc cập nhật app, hiện tượng ăn CPU JIT có thể hết sau 1–2 phút.`
+          }),
+          HIGH_SYSTEM_SERVER: p => ({
+            t: `Tiến trình system_server tải bất thường (${p.ssCpu}% CPU)`,
+            why: `Nhân hệ thống Android (system_server ${p.ssCpu}%, kernel sys ${p.sysPct}%) đang quá tải${p.hotThread ? ` — luồng nóng nhất: ${p.hotThread}` : ""}. Thường do module Root/LSPosed hook sâu vào hệ thống, lỗi Soft Reboot hoặc bão Binder IPC.`,
+            fix: `1) Nếu có cảnh báo module trùng lặp ở trên, xử lý ngay.\n2) Tạm tắt bớt module LSPosed đang móc vào "Khung hệ thống (android)" rồi Khởi động lại đầy đủ (Full Reboot).`
+          }),
+          THERMAL_THROTTLING: p => ({
+            t: `Máy đang bị nóng & kích hoạt bóp xung (Thermal Throttling)`,
+            why: `Nhiệt độ hiện tại (CPU ${p.cpuPeakC}°C · Vỏ ${p.shellC}°C · Pin ${p.batTempC}°C) đã chạm ngưỡng bảo vệ của hãng nên hệ thống tự hạ trần xung CPU/GPU để chống quá nhiệt (đây là nguyên nhân gây drop FPS).`,
+            fix: `1) Bấm "Làm mát & Dọn nền ngay", giảm độ sáng màn hình hoặc tháo ốp lưng dày.\n2) Để máy nghỉ 5 phút cho vỏ hạ dưới 40°C; nếu chơi game nặng nên dùng quạt sò lạnh hoặc giới hạn FPS ổn định.`
+          }),
+          STUCK_CLOCKS_GPU: p => ({
+            t: `Phát hiện thông số xung CPU/GPU bị giữ cao bất thường`,
+            why: `Thông số (${p.items}) đang ép CPU hoặc GPU không được hạ xung/ngủ nghỉ bình thường, khiến máy ấm nóng liên tục kể cả khi không chạy tác vụ nặng.`,
+            fix: `Bấm nút "Khôi phục xung chuẩn mát" bên dưới để đưa governor, xung tối thiểu CPU và GPU idle_timer về chuẩn gốc mát máy.`
+          }),
+          THERMAL_DAEMON_MISSING: () => ({
+            t: `Cảnh báo: Không thấy dịch vụ kiểm soát nhiệt (Thermal Daemon)!`,
+            why: `Không phát hiện thermal-engine / thermal-service đang chạy. Nếu có module "tắt thermal" đang bật, máy sẽ nóng không phanh, dễ chai pin và sập nguồn.`,
+            fix: `Gỡ bỏ ngay mọi module tắt/fake kiểm soát nhiệt trong KernelSU / APatch / Magisk và Khởi động lại đầy đủ.`
+          }),
+          ART_OR_POSTBOOT: p => ({
+            t: p.dexActive ? `Hệ thống đang biên dịch ART (dex2oat)` : `Máy vừa khởi động lại (${p.uptimeMin} phút)`,
+            why: p.dexActive
+              ? `Tiến trình dex2oat đang tối ưu mã ứng dụng chạy nền — hoàn toàn bình thường nhưng sẽ làm CPU ấm 60–75°C trong vài phút.`
+              : `Trong 10 phút đầu sau khi bật máy (hoặc sau khi xóa biên dịch ART), các ứng dụng sẽ đồng bộ và dịch nóng JIT nên CPU ấm tạm thời.`,
+            fix: `Không cần lo lắng — chỉ cần khóa màn hình để máy nghỉ 5–10 phút là nhiệt độ sẽ tự hạ xuống mức mát bình thường.`
+          }),
+          INIT_CRASH_LOOP: p => ({
+            t: `Dịch vụ hệ thống "${p.service}" bị khởi động lại liên tục (${p.restarts} lần)`,
+            why: `Dịch vụ nền native bị crash và bị init khởi động lại liên tục, gây tốn CPU nền và nóng máy âm ỉ.`,
+            fix: `Kiểm tra xem gần đây có cài module Root nào sửa thư viện hệ thống / vendor không; thử tạm tắt module nghi ngờ rồi Full Reboot.`
+          }),
+          CHARGING_HEAT: p => ({
+            t: `Pin đang nóng khi sạc (${p.batTempC}°C · ${p.powerW}W)`,
+            why: `Vừa sạc nhanh vừa mở màn hình / chạy tác vụ nặng làm nhiệt pin và nhiệt CPU cộng dồn.${p.hasChargeBoost ? " Máy bạn đang bật module Tăng tốc sạc nên dòng sạc cao hơn mặc định." : ""}`,
+            fix: `Hạn chế chơi game/dùng nặng khi đang sạc; tháo ốp lưng dày và để nơi thoáng mát (nếu hay nóng >42°C khi sạc, cân nhắc tắt bớt module ép dòng sạc).`
+          }),
+          HIGH_POWER_DRAIN: p => ({
+            t: `Dòng xả pin cao bất thường (${p.currentMa} mA · ${p.powerW}W)`,
+            why: `Máy đang tiêu thụ điện tương đương lúc chơi game dù đang ở ngoài màn hình chính, dẫn đến sinh nhiệt liên tục.`,
+            fix: `Kiểm tra danh sách Top tiến trình ở dưới, giảm độ sáng màn hình, tắt 5G/hotspot nếu không dùng và bấm "Làm mát & Dọn nền ngay".`
+          }),
+          HIGH_LOAD_AVG: p => ({
+            t: `Tải hàng đợi CPU cao (Load Avg ${p.load1})`,
+            why: `Nhiều luồng tác vụ đang tranh chấp CPU cùng lúc khiến CPU khó hạ xung nghỉ.`,
+            fix: `Bấm "Làm mát & Dọn nền ngay" để dọn các tiến trình đệm nền không cần thiết, hoặc khởi động lại đầy đủ nếu đã lâu chưa reboot.`
+          }),
+          NON_ROOT_MODE: () => ({
+            t: `Đang chạy ở Chế độ An toàn (Không có quyền Root)`,
+            why: `Không có quyền Root (su), Android chặn app đọc nhiệt từng nhân CPU, logcat toàn hệ thống và danh sách module Root.`,
+            fix: `Cấp quyền Root cho "Thermal Doctor" trong KernelSU / APatch / Magisk rồi chạm vào nhãn "Không Root" ở đầu trang để mở khóa đầy đủ 10 lớp chẩn đoán & sửa lỗi 1 chạm.`
+          }),
+          ALL_HEALTHY: () => ({
+            t: `Hệ thống hoàn toàn khỏe mạnh & ổn định!`,
+            why: `Không phát hiện module trùng lặp, không có bão logcat/dumpsys, không kẹt xung CPU/GPU, dịch vụ nhiệt hoạt động đầy đủ và không có ứng dụng chạy ngầm bất thường.`,
+            fix: `Tiếp tục sử dụng bình thường. Nhớ luôn dùng Full Reboot (không dùng Soft Reboot) sau khi cài/cập nhật module Root.`
+          })
+        }
+      },
+      en: {
+        zeroBg: "0% Background",
+        rootOn: "Root: Granted (Deep Scan)",
+        rootOff: "No Root · Tap to Retry",
+        liveOn: "Live 2.5s: ON",
+        liveOff: "Live 2.5s: Paused",
+        healthLbl: "Thermal Score",
+        kCpuPeak: "CPU Peak",
+        kShell: "Skin / GPU",
+        kBat: "Battery Temp",
+        kPower: "Power Draw",
+        chartTitle: "Live Temperature Trend",
+        lgBat: "Battery",
+        btnScan: "Diagnose Overheating Root Cause (10 Checks)",
+        scanning: "Scanning runaway CPU procs, duplicate modules, logcat storms, dmesg & clocks…",
+        diagTitle: "Diagnosis Report & Fixes",
+        hwTitle: "Live Hardware & Clocks",
+        sysLoadTitle: "System Load & RAM",
+        osTherm: "Android Thermal",
+        procsTitle: "Top CPU Processes",
+        procsHint: "Tap \"Diagnose\" to measure accurate live % CPU per process and stop runaway apps.",
+        toolsTitle: "Quick Cooling & Safe Recovery",
+        tCool: "Quick Cool Boost", tCoolSub: "Clear cached background apps & drop clean page cache",
+        tClocks: "Reset CPU/GPU Clocks", tClocksSub: "Clear stuck min_freq, force_no_nap=0, idle=80ms",
+        tLog: "Clear Logcat Buffer", tLogSub: "Relieve logd overhead during log spam",
+        tReboot: "Full Reboot", tRebootSub: "Clean hardware reboot (never Soft Reboot)",
+        zonesTitle: "All Thermal Sensors",
+        modsTitle: "Root Modules & Background Procs",
+        modsHint: "Tap \"Diagnose\" to inspect all root modules and their running process counts.",
+        rbTitle: "Perform Full Reboot?",
+        rbMsg: "Your phone will perform a complete Full Reboot to clear stacked daemons and restore clean thermal state.",
+        cancel: "Cancel", confirmRb: "Reboot",
+        whyLbl: "Root Cause", fixLbl: "How to Fix",
+        sevCrit: "CRITICAL", sevWarn: "WARNING", sevInfo: "INFO", sevOk: "HEALTHY",
+        throttled: "Throttled",
+        stopBtn: "Force Stop",
+        chargingWord: "Charging", dischargingWord: "Discharging", fullWord: "Full",
+        osThermLvls: ["Cool", "Light", "Moderate", "Severe", "Critical", "Emergency", "Shutdown"],
+        themeNames: { auto: "Theme: Auto", light: "Theme: iOS Light", dark: "Theme: iOS Dark" },
+        fixBtns: {
+          dedup_module: "Clean Duplicate Daemons",
+          force_stop: "Force Stop App",
+          reset_clocks: "Restore Cool Stock Clocks",
+          cool_boost: "Cool & Clean Background",
+          clear_logcat: "Clear Logcat Buffer"
+        },
+        fixMsgs: {
+          NO_ROOT: "1-tap fixes require Root (su) permission for Thermal Doctor.",
+          DEDUP_OK: r => `Terminated ${r.killed} duplicate process(es) of ${r.module} (kept ${r.kept} newest).`,
+          FORCE_STOP_OK: r => `Safely force-stopped ${r.pkg}.`,
+          PROTECTED_APP: "Protected system process cannot be force-stopped.",
+          CLOCKS_RESET_OK: r => `Restored ${r.fixed} stuck CPU/GPU parameter(s) to cool defaults.`,
+          COOL_BOOST_OK: "Cleared cached background processes & clean RAM caches!",
+          LOGCAT_CLEARED: "Logcat buffer cleared.",
+          REBOOTING: "Performing Full Reboot…"
+        },
+        issues: {
+          DUP_MODULE_DAEMON: p => ({
+            t: `Root module "${p.modName || p.modId}" stacked ${p.copies}x!`,
+            why: `Detected ${p.totalProcs} duplicate background processes for "${p.modId}". Using Soft Reboot repeatedly re-runs service.sh without killing older daemons, causing severe CPU/system_server overheating.`,
+            fix: `1) Tap "Clean Duplicate Daemons" below to kill extra copies immediately.\n2) Perform a Full Reboot (avoid Soft Reboot) or uninstall "${p.modId}" if unneeded.`
+          }),
+          LOGCAT_STORM: p => ({
+            t: `System Logcat Storm (${p.tag})`,
+            why: `logd/system_server is flooded at ~${p.lps} lines/sec ("${p.tag}": ${p.count}/${p.total} lines). A "dumpsys" storm usually indicates a looping module daemon polling window state dozens of times per second.`,
+            fix: `1) Check the Duplicate Modules / Top Processes cards above to stop the source of "${p.tag}".\n2) Clear logcat buffer and perform a Full Reboot.`
+          }),
+          RUNAWAY_USER_APP: p => ({
+            t: `App "${p.pkg}" is burning ${p.cpu}% CPU`,
+            why: `Sustained high CPU load (PID ${p.pid}) is keeping big CPU clusters clocked high and generating heat.`,
+            fix: `1) If you are not actively using it, tap "Force Stop App" below.\n2) If you recently cleared ART compilation or updated the app, JIT warmth settles within 1–2 min.`
+          }),
+          HIGH_SYSTEM_SERVER: p => ({
+            t: `Abnormal system_server Load (${p.ssCpu}% CPU)`,
+            why: `Android system_server (${p.ssCpu}%, kernel sys ${p.sysPct}%) is heavily loaded${p.hotThread ? ` — hottest thread: ${p.hotThread}` : ""}. Commonly caused by stacked root daemons, LSPosed hooks on System Framework, or Binder IPC floods.`,
+            fix: `1) Fix any duplicate modules detected above.\n2) Disable heavy LSPosed hooks targeting System Framework and perform a Full Reboot.`
+          }),
+          THERMAL_THROTTLING: p => ({
+            t: `Thermal Throttling Active`,
+            why: `Temperatures (CPU ${p.cpuPeakC}°C · Skin ${p.shellC}°C · Bat ${p.batTempC}°C) reached OEM limits, capping CPU/GPU clocks (causing FPS drops).`,
+            fix: `1) Tap "Cool & Clean Background", lower screen brightness, remove thick cases.\n2) Let device rest 5 min until skin drops below 40°C; use an external cooler for heavy gaming.`
+          }),
+          STUCK_CLOCKS_GPU: p => ({
+            t: `CPU/GPU Clocks Pinned Above Idle`,
+            why: `Parameters (${p.items}) prevent CPU/GPU from dropping to efficient idle states, keeping the device warm continuously.`,
+            fix: `Tap "Restore Cool Stock Clocks" below to reset governor, min_freq, force_no_nap, and GPU idle_timer.`
+          }),
+          THERMAL_DAEMON_MISSING: () => ({
+            t: `Warning: Thermal Protection Daemon Missing!`,
+            why: `No thermal-engine / thermal-service process detected. Thermal disabler modules risk severe overheating and battery damage.`,
+            fix: `Immediately remove any thermal-disabling/faking root module and perform a Full Reboot.`
+          }),
+          ART_OR_POSTBOOT: p => ({
+            t: p.dexActive ? `ART Compilation Active (dex2oat)` : `Recent Reboot (${p.uptimeMin} min ago)`,
+            why: p.dexActive
+              ? `dex2oat is optimizing apps in the background — normal temporary warmth (60–75°C).`
+              : `First 10 minutes after boot (or after clearing ART) run initial app sync and JIT compilation.`,
+            fix: `Completely normal — lock the screen for 5–10 minutes and temperatures will drop on their own.`
+          }),
+          INIT_CRASH_LOOP: p => ({
+            t: `Native Service "${p.service}" Crash-Looping (${p.restarts}x)`,
+            why: `init is repeatedly restarting a crashing native service, causing steady background CPU heat.`,
+            fix: `Check recently installed root modules modifying system/vendor libs, disable suspects, and Full Reboot.`
+          }),
+          CHARGING_HEAT: p => ({
+            t: `High Charging Temperature (${p.batTempC}°C · ${p.powerW}W)`,
+            why: `Fast charging while using the screen combines battery and SoC heat.${p.hasChargeBoost ? " A Charge Boost module is active and pushing higher current." : ""}`,
+            fix: `Avoid gaming/heavy use while charging, remove thick case, or disable charge-boost modules if battery exceeds 42°C.`
+          }),
+          HIGH_POWER_DRAIN: p => ({
+            t: `Abnormal Power Draw (${p.currentMa} mA · ${p.powerW}W)`,
+            why: `Power draw is as high as gaming despite light usage, creating rapid heat buildup.`,
+            fix: `Inspect Top CPU Processes below, lower brightness, and tap "Cool & Clean Background".`
+          }),
+          HIGH_LOAD_AVG: p => ({
+            t: `High CPU Load Average (${p.load1})`,
+            why: `Many runnable threads are competing for CPU time, keeping frequencies elevated.`,
+            fix: `Tap "Cool & Clean Background" or perform a Full Reboot if uptime is long.`
+          }),
+          NON_ROOT_MODE: () => ({
+            t: `Running in Safe Mode (No Root)`,
+            why: `Without Root (su), Android restricts per-core CPU sensors, system-wide logcat, and root module inspection.`,
+            fix: `Grant Root to "Thermal Doctor" in KernelSU / APatch / Magisk, then tap the "No Root" pill above to unlock all 10 deep checks & 1-tap fixes.`
+          }),
+          ALL_HEALTHY: () => ({
+            t: `Device Thermal Health is Clean & Optimal!`,
+            why: `Zero duplicate module daemons, zero logcat storms, no stuck CPU/GPU clocks, thermal protection active, and no runaway apps detected.`,
+            fix: `Everything looks great. Always use Full Reboot (not Soft Reboot) after updating root modules.`
+          })
+        }
+      },
+      zh: {
+        zeroBg: "0% 后台耗电",
+        rootOn: "Root：已授权（深度扫描）",
+        rootOff: "无 Root · 点击重试",
+        liveOn: "2.5秒监测：开",
+        liveOff: "2.5秒监测：暂停",
+        healthLbl: "温控评分",
+        kCpuPeak: "CPU 最高温",
+        kShell: "机身 / GPU",
+        kBat: "电池温度",
+        kPower: "实时功耗",
+        chartTitle: "实时温度曲线",
+        lgBat: "电池",
+        btnScan: "深度诊断发热原因（10项检测）",
+        scanning: "正在检测高载进程、重复模块、Logcat 风暴、dmesg 与频率状态…",
+        diagTitle: "诊断报告与修复建议",
+        hwTitle: "实时硬件与频率",
+        sysLoadTitle: "系统负载与内存",
+        osTherm: "系统温控",
+        procsTitle: "CPU 占用最高进程",
+        procsHint: "点击“深度诊断”精确测量各进程 CPU 占比并一键结束异常应用。",
+        toolsTitle: "一键降温与安全修复",
+        tCool: "快速降温", tCoolSub: "清理后台缓存进程并释放干净内存缓存",
+        tClocks: "重置 CPU/GPU 频率", tClocksSub: "解除低频卡死、关闭 force_no_nap、idle=80ms",
+        tLog: "清空 Logcat 缓冲", tLogSub: "缓解日志刷屏导致的 logd 占用",
+        tReboot: "完整重启设备", tRebootSub: "完整硬件重启（避免软重启残留）",
+        zonesTitle: "全部温度传感器",
+        modsTitle: "Root 模块与后台进程",
+        modsHint: "点击“深度诊断”检查所有 Root 模块及其后台进程数量。",
+        rbTitle: "确认完整重启？",
+        rbMsg: "设备将执行完整重启以彻底清理残留重复进程，请先保存重要数据。",
+        cancel: "取消", confirmRb: "立即重启",
+        whyLbl: "发热原因", fixLbl: "解决方法",
+        sevCrit: "严重", sevWarn: "警告", sevInfo: "提示", sevOk: "正常",
+        throttled: "限频中",
+        stopBtn: "强制停止",
+        chargingWord: "充电中", dischargingWord: "放电中", fullWord: "已充满",
+        osThermLvls: ["凉爽", "轻度", "中度", "严重", "高温", "紧急", "关机保护"],
+        themeNames: { auto: "主题：跟随系统", light: "主题：iOS 浅色", dark: "主题：iOS 深色" },
+        fixBtns: {
+          dedup_module: "一键清理重复进程",
+          force_stop: "强制停止该应用",
+          reset_clocks: "恢复清凉默认频率",
+          cool_boost: "立即降温并清理后台",
+          clear_logcat: "清空 Logcat 缓冲"
+        },
+        fixMsgs: {
+          NO_ROOT: "一键修复需要为 Thermal Doctor 授予 Root (su) 权限。",
+          DEDUP_OK: r => `已结束 ${r.module} 的 ${r.killed} 个重复进程（保留最新 ${r.kept} 个）！`,
+          FORCE_STOP_OK: r => `已安全停止 ${r.pkg}。`,
+          PROTECTED_APP: "受保护的系统进程不可强停。",
+          CLOCKS_RESET_OK: r => `已恢复 ${r.fixed} 项异常 CPU/GPU 参数。`,
+          COOL_BOOST_OK: "已清理后台缓存进程与干净内存缓存！",
+          LOGCAT_CLEARED: "已清空 Logcat 缓冲。",
+          REBOOTING: "正在完整重启…"
+        },
+        issues: {
+          DUP_MODULE_DAEMON: p => ({
+            t: `Root 模块“${p.modName || p.modId}”重复启动了 ${p.copies} 份！`,
+            why: `检测到“${p.modId}”共有 ${p.totalProcs} 个重复后台进程同时运行。多次软重启 (Soft Reboot) 会反复叠加守护进程，导致 CPU 与 system_server 持续高热。`,
+            fix: `1) 点击下方“一键清理重复进程”立即降温。\n2) 建议执行完整重启（避免软重启），如不需要可卸载该模块。`
+          }),
+          LOGCAT_STORM: p => ({
+            t: `系统日志刷屏风暴 (${p.tag})`,
+            why: `logd 速率高达 ~${p.lps} 行/秒（“${p.tag}”占 ${p.count}/${p.total}）。若为 dumpsys 刷屏，通常是异常模块高频轮询窗口导致发热。`,
+            fix: `1) 结合上方重复模块或高载进程排查“${p.tag}”来源。\n2) 清空日志缓冲并在修复后完整重启。`
+          }),
+          RUNAWAY_USER_APP: p => ({
+            t: `应用“${p.pkg}”持续占用 ${p.cpu}% CPU`,
+            why: `该进程（PID ${p.pid}）持续高占用导致大核升频发热。`,
+            fix: `如当前未使用，点击下方“强制停止该应用”；若刚清除 ART 编译，JIT 预热会在 1–2 分钟内恢复正常。`
+          }),
+          HIGH_SYSTEM_SERVER: p => ({
+            t: `system_server 负载异常 (${p.ssCpu}% CPU)`,
+            why: `系统核心服务负载过高（kernel sys ${p.sysPct}%${p.hotThread ? `，热点线程：${p.hotThread}` : ""}），多由模块叠加或 LSPosed 系统框架钩子引起。`,
+            fix: `先清理重复模块，检查勾选“系统框架”的 LSPosed 模块后执行完整重启。`
+          }),
+          THERMAL_THROTTLING: p => ({
+            t: `设备触发高温降频保护`,
+            why: `当前温度（CPU ${p.cpuPeakC}°C · 机身 ${p.shellC}°C · 电池 ${p.batTempC}°C）已触发温控降频（导致游戏掉帧）。`,
+            fix: `点击“立即降温并清理后台”，调低亮度、取下厚壳静置 5 分钟；重度游戏建议搭配散热背夹。`
+          }),
+          STUCK_CLOCKS_GPU: p => ({
+            t: `检测到 CPU/GPU 频率参数卡高`,
+            why: `异常参数（${p.items}）阻止芯片进入低功耗休眠。`,
+            fix: `点击“恢复清凉默认频率”重置调度器与 GPU 空闲休眠参数。`
+          }),
+          THERMAL_DAEMON_MISSING: () => ({
+            t: `警告：未检测到温控保护守护进程！`,
+            why: `温控服务未运行，若安装了“关闭温控”模块存在严重过热与伤电池风险。`,
+            fix: `请立即卸载关闭/伪造温控的模块并完整重启设备。`
+          }),
+          ART_OR_POSTBOOT: p => ({
+            t: p.dexActive ? `系统正在后台执行 ART 编译 (dex2oat)` : `设备刚重启（${p.uptimeMin} 分钟）`,
+            why: p.dexActive ? `dex2oat 后台优化会带来短暂 60–75°C 发热，属正常现象。` : `开机前 10 分钟或刚清理 ART 后，应用同步与 JIT 预热会短暂升温。`,
+            fix: `熄屏静置 5–10 分钟温度即会自然回落。`
+          }),
+          INIT_CRASH_LOOP: p => ({
+            t: `系统底层服务“${p.service}”反复崩溃重启（${p.restarts}次）`,
+            why: `原生服务循环崩溃拉高后台 CPU 负载。`,
+            fix: `排查近期修改系统库的 Root 模块，关闭可疑模块并完整重启。`
+          }),
+          CHARGING_HEAT: p => ({
+            t: `充电温度偏高（${p.batTempC}°C · ${p.powerW}W）`,
+            why: `边快充边高负载使用会叠加电池与芯片发热。${p.hasChargeBoost ? "检测到已启用充电提速模块。" : ""}`,
+            fix: `充电时避免重度游戏、取下厚保护壳；若常超 42°C 建议关闭提速充电模块。`
+          }),
+          HIGH_POWER_DRAIN: p => ({
+            t: `实时放电功耗偏高（${p.currentMa} mA · ${p.powerW}W）`,
+            why: `非游戏场景下功耗过高会导致机身持续发热。`,
+            fix: `检查下方高载进程列表、调低屏幕亮度并点击“立即降温并清理后台”。`
+          }),
+          HIGH_LOAD_AVG: p => ({
+            t: `系统平均负载偏高（Load ${p.load1}）`,
+            why: `过多线程争抢 CPU 导致核心无法降频休眠。`,
+            fix: `点击“立即降温并清理后台”或执行一次完整重启。`
+          }),
+          NON_ROOT_MODE: () => ({
+            t: `当前为安全模式（无 Root 权限）`,
+            why: `未授予 Root 时，Android 限制读取各核温度、系统 Logcat 与 Root 模块进程。`,
+            fix: `在 KernelSU / APatch / Magisk 中为 Thermal Doctor 授权 Root 后点击顶部“无 Root”标签即可解锁全部 10 项深度诊断与一键修复。`
+          }),
+          ALL_HEALTHY: () => ({
+            t: `系统温控状态健康正常！`,
+            why: `未发现重复模块进程、无日志刷屏、无锁频异常、温控服务完整且无异常高载应用。`,
+            fix: `可放心使用。以后更新 Root 模块请坚持使用完整重启而非软重启。`
+          })
+        }
+      },
+      ru: {
+        zeroBg: "0% в фоне",
+        rootOn: "Root: Выдан (Глубокий скан)",
+        rootOff: "Без Root · Повторить",
+        liveOn: "Монитор 2.5с: ВКЛ",
+        liveOff: "Монитор 2.5с: Пауза",
+        healthLbl: "Индекс тепла",
+        kCpuPeak: "Пик CPU",
+        kShell: "Корпус / GPU",
+        kBat: "Батарея",
+        kPower: "Мощность",
+        chartTitle: "График температуры в реальном времени",
+        lgBat: "Батарея",
+        btnScan: "Диагностика перегрева (10 проверок)",
+        scanning: "Проверка процессов CPU, дублей модулей, спама logcat, dmesg и частот…",
+        diagTitle: "Отчёт диагностики и исправления",
+        hwTitle: "Железо и частоты в реальном времени",
+        sysLoadTitle: "Нагрузка системы и ОЗУ",
+        osTherm: "Термал Android",
+        procsTitle: "Топ процессов по CPU",
+        procsHint: "Нажмите «Диагностика», чтобы измерить точный % CPU и остановить проблемные приложения.",
+        toolsTitle: "Быстрое охлаждение и исправление",
+        tCool: "Быстрое охлаждение", tCoolSub: "Очистка фоновых кэш-процессов и page cache",
+        tClocks: "Сброс частот CPU/GPU", tClocksSub: "Сброс min_freq, force_no_nap=0, idle=80ms",
+        tLog: "Очистить Logcat", tLogSub: "Снижает нагрузку на logd при спаме",
+        tReboot: "Полная перезагрузка", tRebootSub: "Чистый Full Reboot (не Soft Reboot)",
+        zonesTitle: "Все датчики температуры",
+        modsTitle: "Root-модули и фоновые процессы",
+        modsHint: "Нажмите «Диагностика» для проверки всех модулей и их процессов.",
+        rbTitle: "Выполнить полную перезагрузку?",
+        rbMsg: "Смартфон полностью перезагрузится для очистки дублирующих процессов.",
+        cancel: "Отмена", confirmRb: "Перезагрузить",
+        whyLbl: "Причина нагрева", fixLbl: "Как исправить",
+        sevCrit: "КРИТИЧНО", sevWarn: "ВНИМАНИЕ", sevInfo: "ИНФО", sevOk: "В НОРМЕ",
+        throttled: "Троттлинг",
+        stopBtn: "Остановить",
+        chargingWord: "Зарядка", dischargingWord: "Разряд", fullWord: "Заряжен",
+        osThermLvls: ["Холодный", "Лёгкий", "Умеренный", "Сильный", "Критический", "Аварийный", "Отключение"],
+        themeNames: { auto: "Тема: Авто", light: "Тема: iOS Светлая", dark: "Тема: iOS Тёмная" },
+        fixBtns: {
+          dedup_module: "Удалить дубли процессов",
+          force_stop: "Остановить приложение",
+          reset_clocks: "Восстановить частоты",
+          cool_boost: "Охладить и очистить фон",
+          clear_logcat: "Очистить Logcat"
+        },
+        fixMsgs: {
+          NO_ROOT: "Для исправлений в 1 клик нужен Root (su).",
+          DEDUP_OK: r => `Остановлено ${r.killed} дубл. процессов ${r.module} (оставлено ${r.kept}).`,
+          FORCE_STOP_OK: r => `Приложение ${r.pkg} безопасно остановлено.`,
+          PROTECTED_APP: "Системный процесс защищён от остановки.",
+          CLOCKS_RESET_OK: r => `Сброшено ${r.fixed} параметров CPU/GPU к прохладным значениям.`,
+          COOL_BOOST_OK: "Фоновые процессы и чистый кэш RAM очищены!",
+          LOGCAT_CLEARED: "Буфер Logcat очищен.",
+          REBOOTING: "Выполняется полная перезагрузка…"
+        },
+        issues: {
+          DUP_MODULE_DAEMON: p => ({
+            t: `Модуль «${p.modName || p.modId}» размножился ${p.copies}x!`,
+            why: `Найдено ${p.totalProcs} дублирующихся процессов «${p.modId}». Частый Soft Reboot запускает service.sh повторно без остановки старых копий, перегружая CPU.`,
+            fix: `1) Нажмите «Удалить дубли процессов» ниже.\n2) Сделайте полную перезагрузку (Full Reboot) или удалите модуль, если он не нужен.`
+          }),
+          LOGCAT_STORM: p => ({
+            t: `Шторм спама в Logcat (${p.tag})`,
+            why: `Скорость логов ~${p.lps} строк/с («${p.tag}»: ${p.count}/${p.total}). Спам «dumpsys» обычно вызван цикличным модулем.`,
+            fix: `Найдите источник «${p.tag}» в карточках выше, очистите logcat и выполните Full Reboot.`
+          }),
+          RUNAWAY_USER_APP: p => ({
+            t: `Приложение «${p.pkg}» грузит CPU на ${p.cpu}%`,
+            why: `Высокая нагрузка (PID ${p.pid}) удерживает большие ядра на высоких частотах.`,
+            fix: `Нажмите «Остановить приложение», если оно сейчас не нужно.`
+          }),
+          HIGH_SYSTEM_SERVER: p => ({
+            t: `Высокая нагрузка system_server (${p.ssCpu}% CPU)`,
+            why: `Ядро Android перегружено (sys ${p.sysPct}%${p.hotThread ? `, поток: ${p.hotThread}` : ""}) из-за модулей Root/LSPosed или Soft Reboot.`,
+            fix: `Устраните дубли модулей, проверьте хуки LSPosed на System Framework и сделайте Full Reboot.`
+          }),
+          THERMAL_THROTTLING: p => ({
+            t: `Активен тепловой троттлинг`,
+            why: `Нагрев (CPU ${p.cpuPeakC}°C · Корпус ${p.shellC}°C · Батарея ${p.batTempC}°C) заставил систему снизить частоты CPU/GPU.`,
+            fix: `Нажмите «Охладить и очистить фон», снимите плотный чехол и дайте смартфону остыть 5 минут.`
+          }),
+          STUCK_CLOCKS_GPU: p => ({
+            t: `Завышенные параметры частот CPU/GPU`,
+            why: `Параметры (${p.items}) мешают CPU/GPU переходить в энергосберегающий режим.`,
+            fix: `Нажмите «Восстановить частоты» для возврата штатных прохладных настроек.`
+          }),
+          THERMAL_DAEMON_MISSING: () => ({
+            t: `Внимание: не найден демон термоконтроля!`,
+            why: `Служба thermal-engine/thermal-service не запущена — высокий риск перегрева.`,
+            fix: `Удалите модули, отключающие термоконтроль, и выполните Full Reboot.`
+          }),
+          ART_OR_POSTBOOT: p => ({
+            t: p.dexActive ? `Идёт компиляция ART (dex2oat)` : `Недавняя перезагрузка (${p.uptimeMin} мин)`,
+            why: p.dexActive ? `Фоновая оптимизация dex2oat временно прогревает CPU до 60–75°C.` : `В первые 10 минут после запуска приложения синхронизируются и компилируются JIT.`,
+            fix: `Это временно — заблокируйте экран на 5–10 минут, и температура придёт в норму.`
+          }),
+          INIT_CRASH_LOOP: p => ({
+            t: `Сбойный цикл службы «${p.service}» (${p.restarts}x)`,
+            why: `init постоянно перезапускает падающую системную службу.`,
+            fix: `Проверьте недавно установленные Root-модули и выполните Full Reboot.`
+          }),
+          CHARGING_HEAT: p => ({
+            t: `Нагрев при зарядке (${p.batTempC}°C · ${p.powerW}W)`,
+            why: `Быстрая зарядка при включённом экране складывает нагрев батареи и процессора.`,
+            fix: `Не играйте во время зарядки, снимите чехол; при >42°C отключите модули разгона зарядки.`
+          }),
+          HIGH_POWER_DRAIN: p => ({
+            t: `Высокий расход энергии (${p.currentMa} mA · ${p.powerW}W)`,
+            why: `Повышенное потребление энергии в простое быстро нагревает корпус.`,
+            fix: `Проверьте Топ процессов, снизьте яркость и нажмите «Охладить и очистить фон».`
+          }),
+          HIGH_LOAD_AVG: p => ({
+            t: `Высокая средняя нагрузка (Load ${p.load1})`,
+            why: `Много потоков конкурируют за ядра CPU.`,
+            fix: `Нажмите «Охладить и очистить фон» или выполните Full Reboot.`
+          }),
+          NON_ROOT_MODE: () => ({
+            t: `Безопасный режим (Без Root)`,
+            why: `Без Root Android скрывает датчики ядер CPU, системный logcat и список модулей.`,
+            fix: `Выдайте Root для Thermal Doctor в KernelSU / APatch / Magisk и нажмите «Без Root» сверху.`
+          }),
+          ALL_HEALTHY: () => ({
+            t: `Система полностью здорова и стабильна!`,
+            why: `Дублей модулей, спама logcat, застрявших частот и проблемных фоновых приложений не обнаружено.`,
+            fix: `Всё отлично! После обновления Root-модулей всегда используйте Full Reboot.`
+          })
+        }
+      }
+    };
+
+    const THEME_ICONS = {
+      auto: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>`,
+      light: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
+      dark: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>`
+    };
+
+    let curLang = (() => {
+      const s = localStorage.getItem("td_lang");
+      if (s && I18N[s]) return s;
+      const n = (navigator.language || "vi").toLowerCase();
+      if (n.startsWith("vi")) return "vi";
+      if (n.startsWith("zh")) return "zh";
+      if (n.startsWith("ru")) return "ru";
+      return "en";
+    })();
+    let curTheme = localStorage.getItem("td_theme") || "auto";
+    if (!THEME_ICONS[curTheme]) curTheme = "auto";
+    function L() { return I18N[curLang] || I18N.en; }
+
+    function isEffectiveDark() {
+      if (curTheme === "dark") return true;
+      if (curTheme === "light") return false;
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+
+    function applyTheme(t, notify) {
+      curTheme = THEME_ICONS[t] ? t : "auto";
+      document.documentElement.setAttribute("data-theme", curTheme);
+      localStorage.setItem("td_theme", curTheme);
+      const btn = document.getElementById("btnTheme");
+      btn.innerHTML = THEME_ICONS[curTheme];
+      btn.title = L().themeNames[curTheme];
+      if (window.ThermalBridge && typeof window.ThermalBridge.setStatusBar === "function") {
+        try { window.ThermalBridge.setStatusBar(isEffectiveDark()); } catch (e) {}
+      }
+      if (notify) showToast(L().themeNames[curTheme]);
+    }
+
+    function applyI18n() {
+      const d = L();
+      document.documentElement.lang = curLang === "zh" ? "zh-CN" : curLang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (d[k] !== undefined) el.textContent = d[k];
+      });
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === curLang));
+      updateLivePill();
+      if (lastLive) renderLive(lastLive);
+      if (lastDiag) renderDiagnosis(lastDiag);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    // Native Bridge with Base64 UTF-8 safe decode
+    window.__tdResolve = function(cbId, b64) {
+      const fn = pendingCbs[cbId];
+      if (!fn) return;
+      delete pendingCbs[cbId];
+      try {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const jsonStr = new TextDecoder("utf-8").decode(bytes);
+        fn(JSON.parse(jsonStr));
+      } catch (e) {
+        fn({ error: String(e) });
+      }
+    };
+
+    window.__tdVisible = function(vis) {
+      appVisible = !!vis;
+      if (vis && liveEnabled) {
+        pollLive(false);
+        startTimer();
+      } else if (!vis && liveTimer) {
+        clearInterval(liveTimer);
+        liveTimer = null;
+      }
+    };
+
+    function callBridge(method, ...args) {
+      return new Promise(resolve => {
+        if (window.ThermalBridge && typeof window.ThermalBridge[method] === "function") {
+          const cbId = "cb_" + (++cbSeq);
+          pendingCbs[cbId] = resolve;
+          window.ThermalBridge[method](cbId, ...args);
+        } else {
+          // Browser preview mock
+          setTimeout(() => resolve(mockResponse(method, args)), 280);
+        }
+      });
+    }
+
+    // Interactive Live Thermal Crisis -> 1-Tap Fix Simulator for GitHub Pages Demo
+    const DEMO = {
+      dupFixed: false,
+      clocksFixed: false,
+      logCleared: false,
+      cooled: false,
+      cpu: 91.8,
+      shell: 46.4,
+      bat: 38.2,
+      gpuT: 68.5,
+      ma: 2420
+    };
+
+    function demoStep() {
+      const targetCpu = DEMO.dupFixed ? (DEMO.clocksFixed ? 48.5 : 59.0) : 92.4;
+      const targetShell = DEMO.dupFixed ? (DEMO.clocksFixed ? 36.2 : 39.4) : 46.8;
+      const targetBat = DEMO.dupFixed ? 34.4 : 38.4;
+      const targetMa = DEMO.dupFixed ? (DEMO.clocksFixed ? 430 : 780) : 2460;
+      const jitter = (Math.random() - 0.5) * 1.4;
+      DEMO.cpu = Math.max(38, DEMO.cpu + (targetCpu - DEMO.cpu) * 0.34 + jitter);
+      DEMO.shell = Math.max(32, DEMO.shell + (targetShell - DEMO.shell) * 0.28 + jitter * 0.2);
+      DEMO.bat = Math.max(30, DEMO.bat + (targetBat - DEMO.bat) * 0.25);
+      DEMO.gpuT = Math.max(35, DEMO.cpu - 14 + jitter * 0.5);
+      DEMO.ma = Math.round(DEMO.ma + (targetMa - DEMO.ma) * 0.36 + (Math.random() - 0.5) * 40);
+    }
+
+    function buildDemoLive() {
+      demoStep();
+      const hot = !DEMO.dupFixed;
+      const stuck = !DEMO.clocksFixed;
+      const score = Math.max(18, Math.min(97, Math.round(100 - Math.max(0, DEMO.cpu - 48) * 1.55 - (stuck ? 8 : 0))));
+      const pw = Math.round(DEMO.ma * 4.02) / 1000;
+      return {
+        root: true, brand: "iQOO", model: "PD2352", androidVer: "16", kernelVer: "6.1.145", socName: "CLIFFS",
+        uptimeSec: hot ? 85380 : 1920,
+        memTotalMb: 11284, memUsedMb: DEMO.cooled ? 5120 : (hot ? 8920 : 5840),
+        memAvailMb: DEMO.cooled ? 6164 : (hot ? 2364 : 5444),
+        memPct: DEMO.cooled ? 45 : (hot ? 79 : 52),
+        androidThermalStatus: hot ? 3 : 0, thermalHeadroom: hot ? 0.92 : 0.28,
+        cpuPeakC: Math.round(DEMO.cpu * 10) / 10,
+        cpuAvgC: Math.round((DEMO.cpu - 5.4) * 10) / 10,
+        gpuC: Math.round(DEMO.gpuT * 10) / 10,
+        shellC: Math.round(DEMO.shell * 10) / 10,
+        batTempC: Math.round(DEMO.bat * 10) / 10,
+        batPct: 68, batStatus: "Discharging", charging: false, voltV: 4.02,
+        currentMa: DEMO.ma, powerW: Math.round(pw * 10) / 10,
+        load1: hot ? 28.4 : 2.6, load5: hot ? 46.2 : 2.9, load15: hot ? 58.1 : 3.2,
+        healthScore: score,
+        cpus: [
+          { policy: "policy0", gov: "walt", curMhz: hot ? 2016 : 1113, minMhz: 595, hwMinMhz: 364, maxMhz: hot ? 1516 : 2016, hwMaxMhz: 2016, throttled: hot },
+          { policy: "policy3", gov: "walt", curMhz: hot ? 2572 : 1382, minMhz: 633, hwMinMhz: 480, maxMhz: hot ? 1920 : 2803, hwMaxMhz: 2803, throttled: hot },
+          { policy: "policy7", gov: "walt", curMhz: hot ? 2803 : 940,  minMhz: 633, hwMinMhz: 480, maxMhz: hot ? 1651 : 3014, hwMaxMhz: 3014, throttled: hot }
+        ],
+        gpu: {
+          present: true, curMhz: 255, maxMhz: hot ? 353 : 1100, hwMaxMhz: 1100,
+          idleTimer: stuck ? 2000 : 80, forceNoNap: 0, busSplit: 1, thermPwr: hot ? 9 : 0, throttled: hot
+        },
+        zones: [
+          { name: "cpuss-0", c: Math.round((DEMO.cpu - 2.1) * 10) / 10 },
+          { name: "cpuss-1", c: Math.round(DEMO.cpu * 10) / 10 },
+          { name: "cpu-1-1-1", c: Math.round((DEMO.cpu - 1.3) * 10) / 10 },
+          { name: "gpuss-0", c: Math.round(DEMO.gpuT * 10) / 10 },
+          { name: "tz_shell", c: Math.round(DEMO.shell * 10) / 10 },
+          { name: "battery", c: Math.round(DEMO.bat * 10) / 10 }
+        ],
+        procs: hot ? [
+          { pid: 10109, user: "system", cpu: 151.0, res: "629M", name: "system_server", isUserApp: false },
+          { pid: 9538, user: "system", cpu: 48.2, res: "71M", name: "surfaceflinger", isUserApp: false },
+          { pid: 17847, user: "logd", cpu: 12.6, res: "15M", name: "logd", isUserApp: false },
+          { pid: 2169, user: "root", cpu: 9.8, res: "14M", name: "COPG/controller (x12)", isUserApp: false },
+          { pid: 24117, user: "u0_a328", cpu: 6.4, res: "280M", name: "com.android.chrome", isUserApp: true }
+        ] : [
+          { pid: 10109, user: "system", cpu: 11.4, res: "490M", name: "system_server", isUserApp: false },
+          { pid: 9538, user: "system", cpu: 6.1, res: "64M", name: "surfaceflinger", isUserApp: false },
+          { pid: 24117, user: "u0_a328", cpu: 3.8, res: "215M", name: "com.android.chrome", isUserApp: true }
+        ]
+      };
+    }
+
+    function mockResponse(method, args) {
+      if (method === "getLive") return buildDemoLive();
+      if (method === "runFix") {
+        const fixId = args[0], arg = args[1];
+        if (fixId === "dedup_module") {
+          DEMO.dupFixed = true;
+          return { ok: true, code: "DEDUP_OK", killed: 44, kept: 4, module: arg || "COPG" };
+        }
+        if (fixId === "reset_clocks") {
+          DEMO.clocksFixed = true;
+          return { ok: true, code: "CLOCKS_RESET_OK", fixed: 1 };
+        }
+        if (fixId === "cool_boost") {
+          DEMO.cooled = true;
+          DEMO.cpu = Math.max(46, DEMO.cpu - 5);
+          return { ok: true, code: "COOL_BOOST_OK" };
+        }
+        if (fixId === "clear_logcat") {
+          DEMO.logCleared = true;
+          return { ok: true, code: "LOGCAT_CLEARED" };
+        }
+        if (fixId === "force_stop") {
+          return { ok: true, code: "FORCE_STOP_OK", pkg: arg };
+        }
+        if (fixId === "full_reboot") {
+          DEMO.dupFixed = true; DEMO.clocksFixed = true; DEMO.logCleared = true; DEMO.cooled = true;
+          return { ok: true, code: "REBOOTING" };
+        }
+      }
+      if (method === "runDiagnosis") {
+        const live = buildDemoLive();
+        const issues = [];
+        if (!DEMO.dupFixed) {
+          issues.push({
+            id: "DUP_MODULE_DAEMON", severity: "critical", category: "module",
+            evidence: "COPG: 48 procs (12x)",
+            params: { modId: "COPG", modName: "COPG SPOOF", totalProcs: 48, copies: 12 },
+            fixId: "dedup_module", fixArg: "COPG"
+          });
+          if (!DEMO.logCleared) {
+            issues.push({
+              id: "LOGCAT_STORM", severity: "critical", category: "logcat",
+              evidence: "dumpsys: 147/400 (~85 lines/s)",
+              params: { tag: "dumpsys", count: 147, total: 400, lps: 85 },
+              fixId: "clear_logcat", fixArg: ""
+            });
+          }
+          issues.push({
+            id: "HIGH_SYSTEM_SERVER", severity: "critical", category: "system",
+            evidence: "system_server 151.0% · sys 544% · binder:10109_E (12%)",
+            params: { ssCpu: 151.0, sysPct: 544, sfCpu: 48.2, hotThread: "binder:10109_E (12%)" },
+            fixId: "", fixArg: ""
+          });
+          issues.push({
+            id: "THERMAL_THROTTLING", severity: "critical", category: "thermal",
+            evidence: "GPU 353/1100 MHz · policy7 1651/3014 MHz",
+            params: { cpuPeakC: live.cpuPeakC, shellC: live.shellC, batTempC: live.batTempC, pmTherm: 3 },
+            fixId: "cool_boost", fixArg: ""
+          });
+        }
+        if (!DEMO.clocksFixed) {
+          issues.push({
+            id: "STUCK_CLOCKS_GPU", severity: "warn", category: "clocks",
+            evidence: "GPU idle_timer=2000ms",
+            params: { items: "GPU idle_timer=2000ms" },
+            fixId: "reset_clocks", fixArg: ""
+          });
+        }
+        if (issues.length === 0) {
+          issues.push({
+            id: "ALL_HEALTHY", severity: "ok", category: "health",
+            evidence: `CPU ${live.cpuPeakC}°C · Bat ${live.batTempC}°C · ${live.powerW}W`,
+            params: {}, fixId: "", fixArg: ""
+          });
+        }
+        return {
+          root: true, live, topProcs: live.procs,
+          modules: [
+            { id: "COPG", name: "COPG SPOOF", state: "ENABLED", ver: "7.8.2", procCount: DEMO.dupFixed ? 4 : 48, maxDup: DEMO.dupFixed ? 1 : 12 },
+            { id: "ram_storage_opt_huyzxr", name: "RAM & Storage Optimizer", state: "ENABLED", ver: "2.3.1", procCount: 0, maxDup: 0 },
+            { id: "zygisk_lsposed", name: "LSPosed", state: "ENABLED", ver: "2.2.2", procCount: 1, maxDup: 1 }
+          ],
+          issues
+        };
+      }
+      return { ok: true, code: "COOL_BOOST_OK" };
+    }
+
+    // Sync language, theme & demo scenario from parent GitHub Pages landing site
+    window.addEventListener("message", ev => {
+      if (!ev.data) return;
+      if (ev.data.type === "setLang" && I18N[ev.data.lang]) {
+        curLang = ev.data.lang;
+        localStorage.setItem("td_lang", curLang);
+        applyI18n();
+      }
+      if (ev.data.type === "setTheme" && THEME_ICONS[ev.data.theme]) {
+        applyTheme(ev.data.theme, false);
+      }
+      if (ev.data.type === "setScenario") {
+        if (ev.data.mode === "cool") {
+          DEMO.dupFixed = true; DEMO.clocksFixed = true; DEMO.logCleared = true; DEMO.cooled = true;
+          DEMO.cpu = 49.0; DEMO.shell = 36.4; DEMO.bat = 34.4; DEMO.ma = 440;
+        } else {
+          DEMO.dupFixed = false; DEMO.clocksFixed = false; DEMO.logCleared = false; DEMO.cooled = false;
+          DEMO.cpu = 92.2; DEMO.shell = 46.6; DEMO.bat = 38.3; DEMO.ma = 2450;
+        }
+        pollLive(false);
+        if (lastDiag) runScan();
+      }
+    });
+
+    function tempClass(c, warnT, hotT) {
+      if (c >= hotT) return "danger";
+      if (c >= warnT) return "warn";
+      return "ok";
+    }
+
+    function fmtUptime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      return h > 0 ? `${h}h ${m}m` : `${m}m`;
+    }
+
+    function renderSparkline() {
+      if (cpuHistory.length < 2) return;
+      const W = 320, H = 68, padT = 6, padB = 6;
+      const minV = 25, maxV = 100;
+      const toY = v => {
+        const clamped = Math.max(minV, Math.min(maxV, v));
+        return (H - padB) - ((clamped - minV) / (maxV - minV)) * (H - padT - padB);
+      };
+      const step = W / Math.max(1, cpuHistory.length - 1);
+      const cpuPts = cpuHistory.map((v, i) => `${(i * step).toFixed(1)},${toY(v).toFixed(1)}`).join(" ");
+      const batPts = batHistory.map((v, i) => `${(i * step).toFixed(1)},${toY(v).toFixed(1)}`).join(" ");
+      document.getElementById("cpuLine").setAttribute("points", cpuPts);
+      document.getElementById("batLine").setAttribute("points", batPts);
+      const areaD = `M0,${H} L${cpuPts.replace(/ /g, " L")} L${W},${H} Z`;
+      document.getElementById("cpuArea").setAttribute("d", areaD);
+    }
+
+    function renderLive(m) {
+      lastLive = m;
+      const d = L();
+
+      const soc = m.socName === "CLIFFS" ? "Snapdragon 8s Gen 3" : (m.socName || "Android");
+      document.getElementById("devSub").textContent =
+        `${m.brand} ${m.model} · ${soc} · Android ${m.androidVer} · Kernel ${m.kernelVer || "?"} · @huyzxr`;
+
+      const rp = document.getElementById("rootPill");
+      rp.textContent = m.root ? d.rootOn : d.rootOff;
+      rp.className = "pill click " + (m.root ? "ok" : "warn");
+
+      // Health Ring
+      const sc = Number(m.healthScore) || 0;
+      document.getElementById("healthScore").textContent = sc;
+      const ring = document.getElementById("healthRing");
+      ring.style.strokeDashoffset = (RING_C * (1 - sc / 100)).toFixed(2);
+      ring.setAttribute("class", "big-ring-fill" + (sc < 55 ? " danger" : sc < 78 ? " warn" : ""));
+
+      // KPIs
+      const cpuEl = document.getElementById("kpiCpu");
+      cpuEl.textContent = m.cpuPeakC > 0 ? m.cpuPeakC.toFixed(1) + "°C" : "--";
+      cpuEl.className = "kpi-v " + (m.cpuPeakC > 0 ? tempClass(m.cpuPeakC, 68, 82) : "");
+      document.getElementById("kpiCpuAvg").textContent = m.cpuAvgC > 0 ? `Avg ${m.cpuAvgC.toFixed(1)}°C` : "—";
+
+      const shEl = document.getElementById("kpiShell");
+      shEl.textContent = m.shellC > 0 ? m.shellC.toFixed(1) + "°C" : "--";
+      shEl.className = "kpi-v " + (m.shellC > 0 ? tempClass(m.shellC, 41, 45) : "");
+      document.getElementById("kpiGpuT").textContent = m.gpuC > 0 ? `GPU ${m.gpuC.toFixed(1)}°C` : "GPU --";
+
+      const bEl = document.getElementById("kpiBat");
+      bEl.textContent = m.batTempC > 0 ? m.batTempC.toFixed(1) + "°C" : "--";
+      bEl.className = "kpi-v " + (m.batTempC > 0 ? tempClass(m.batTempC, 39, 42) : "");
+      const stTxt = m.charging ? d.chargingWord : (m.batStatus === "Full" ? d.fullWord : d.dischargingWord);
+      document.getElementById("kpiBatSub").textContent = `${m.batPct}% · ${m.voltV}V · ${stTxt}`;
+
+      const pwEl = document.getElementById("kpiPower");
+      pwEl.textContent = `${m.powerW.toFixed(1)} W`;
+      pwEl.className = "kpi-v " + (!m.charging && m.powerW >= 7.5 ? "danger" : !m.charging && m.powerW >= 4.5 ? "warn" : "");
+      document.getElementById("kpiMa").textContent = `${m.currentMa} mA`;
+
+      // Sparkline history
+      const cPlot = m.cpuPeakC > 0 ? m.cpuPeakC : m.batTempC;
+      const bPlot = m.batTempC > 0 ? m.batTempC : 30;
+      cpuHistory.push(cPlot);
+      batHistory.push(bPlot);
+      if (cpuHistory.length > 28) { cpuHistory.shift(); batHistory.shift(); }
+      renderSparkline();
+
+      // Uptime & Load & RAM
+      document.getElementById("uptimeMeta").textContent = `Uptime ${fmtUptime(m.uptimeSec || 0)}`;
+      document.getElementById("ramTxt").textContent = `${(m.memUsedMb / 1024).toFixed(1)} / ${(m.memTotalMb / 1024).toFixed(1)} GB`;
+      document.getElementById("ramPct").textContent = `${m.memPct}%`;
+      const ramBar = document.getElementById("ramBar");
+      ramBar.style.width = `${m.memPct}%`;
+      ramBar.className = "bar-fill" + (m.memPct >= 88 ? " danger" : m.memPct >= 75 ? " warn" : "");
+      document.getElementById("loadTxt").textContent = `${m.load1} · ${m.load5} · ${m.load15}`;
+      const tIdx = Math.max(0, Math.min(d.osThermLvls.length - 1, Number(m.androidThermalStatus) || 0));
+      document.getElementById("osThermTxt").textContent = d.osThermLvls[tIdx];
+      if (m.thermalHeadroom >= 0) {
+        document.getElementById("headroomChip").style.display = "";
+        document.getElementById("headroomTxt").textContent = `${Math.round(m.thermalHeadroom * 100)}%`;
+      }
+
+      // CPU Clusters
+      const cpus = m.cpus || [];
+      const cpuWrap = document.getElementById("cpuClustersWrap");
+      const names = ["Little", "Big", "Prime", "Extra"];
+      cpuWrap.innerHTML = cpus.map((c, idx) => {
+        const pct = c.hwMaxMhz > 0 ? Math.min(100, Math.round((c.curMhz * 100) / c.hwMaxMhz)) : 0;
+        const cls = c.throttled ? "danger" : (pct >= 88 ? "warn" : "");
+        const badge = c.throttled ? `<span class="pill danger nodot" style="font-size:10.5px;padding:2px 7px;">${d.throttled}</span>` : "";
+        return `<div class="row-item">
+          <div class="row-head">
+            <div class="row-left">
+              <span class="ic-sq ic-blue" style="width:26px;height:26px;border-radius:7.5px;font-size:11px;font-weight:750;">C${idx}</span>
+              <span class="row-title">${names[idx] || c.policy} (${c.policy})</span>
+              ${badge}
+            </div>
+            <span class="row-val"><strong>${c.curMhz}</strong> / ${c.maxMhz} MHz</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+          <div class="chips">
+            <span class="chip">Gov: <strong>${c.gov}</strong></span>
+            <span class="chip">Min: <strong>${c.minMhz} MHz</strong></span>
+            <span class="chip">HW Max: <strong>${c.hwMaxMhz} MHz</strong></span>
+          </div>
+        </div>`;
+      }).join("");
+
+      // GPU
+      const g = m.gpu || {};
+      const gpuRow = document.getElementById("gpuRow");
+      if (g.present) {
+        gpuRow.style.display = "";
+        document.getElementById("gpuCur").textContent = g.curMhz;
+        document.getElementById("gpuMax").textContent = `${g.maxMhz} (HW ${g.hwMaxMhz})`;
+        const gPct = g.hwMaxMhz > 0 ? Math.min(100, Math.round((g.curMhz * 100) / g.hwMaxMhz)) : 0;
+        const gBar = document.getElementById("gpuBar");
+        gBar.style.width = gPct + "%";
+        gBar.className = "bar-fill " + (g.throttled ? "danger" : "purple");
+        document.getElementById("gpuIdle").textContent = g.idleTimer + " ms";
+        document.getElementById("gpuNoNap").textContent = g.forceNoNap;
+        document.getElementById("gpuBus").textContent = g.busSplit;
+        document.getElementById("gpuThermLvl").textContent = g.thermPwr;
+      } else {
+        gpuRow.style.display = "none";
+      }
+
+      // Thermal Zones
+      const zones = m.zones || [];
+      document.getElementById("zonesGrid").innerHTML = zones.map(z => {
+        const cls = tempClass(z.c, 65, 80);
+        const col = cls === "danger" ? "var(--red)" : cls === "warn" ? "var(--orange)" : "var(--label)";
+        return `<div class="zone-item"><span class="zone-k">${escHtml(z.name)}</span><span class="zone-v" style="color:${col};">${z.c.toFixed(1)}°C</span></div>`;
+      }).join("") || `<div class="proc-meta">—</div>`;
+
+      // Update procs list only if no deeper diag topProcs yet
+      if (!lastDiag && m.procs && m.procs.length) {
+        renderProcs(m.procs);
+      }
+    }
+
+    function renderProcs(procs) {
+      const d = L();
+      const card = document.getElementById("procsCard");
+      if (!procs || !procs.length) {
+        card.innerHTML = `<div class="proc-row"><span class="proc-meta">${escHtml(d.procsHint)}</span></div>`;
+        return;
+      }
+      document.getElementById("procsMeta").textContent = `Top ${procs.length}`;
+      card.innerHTML = procs.slice(0, 10).map(p => {
+        const hotCls = p.cpu >= 80 ? "hot" : p.cpu >= 35 ? "warm" : "";
+        const stopBtn = p.isUserApp && p.name !== "com.huyzxr.thermaldoctor" && p.name !== "ai.antigem"
+          ? `<button class="mini-stop" data-stop="${escAttr(p.name)}" type="button">${escHtml(d.stopBtn)}</button>` : "";
+        return `<div class="proc-row">
+          <div class="proc-info">
+            <div class="proc-name">${escHtml(p.name)}</div>
+            <div class="proc-meta">PID ${p.pid} · ${escHtml(p.user || "")}${p.res ? " · " + escHtml(p.res) : (p.rssMb ? " · " + p.rssMb + "M" : "")}</div>
+          </div>
+          <div class="proc-right">
+            <span class="cpu-badge ${hotCls}">${Number(p.cpu).toFixed(1)}%</span>
+            ${stopBtn}
+          </div>
+        </div>`;
+      }).join("");
+      card.querySelectorAll(".mini-stop").forEach(btn => {
+        btn.addEventListener("click", () => runFix("force_stop", btn.dataset.stop, btn));
+      });
+    }
+
+    function renderDiagnosis(rep) {
+      lastDiag = rep;
+      const d = L();
+      document.getElementById("diagSection").style.display = "";
+      const issues = rep.issues || [];
+      const badCount = issues.filter(x => x.severity === "critical" || x.severity === "warn").length;
+      document.getElementById("diagMeta").textContent = badCount > 0 ? `${badCount} ${d.sevWarn}` : d.sevOk;
+
+      const list = document.getElementById("issuesList");
+      list.innerHTML = issues.map(it => {
+        const fn = d.issues[it.id];
+        const copy = fn ? fn(it.params || {}) : { t: it.id, why: it.evidence, fix: "" };
+        const sevMap = {
+          critical: { pill: "danger", lbl: d.sevCrit, ic: "ic-red", btn: "red" },
+          warn: { pill: "warn", lbl: d.sevWarn, ic: "ic-orange", btn: "orange" },
+          info: { pill: "accent", lbl: d.sevInfo, ic: "ic-blue", btn: "" },
+          ok: { pill: "ok", lbl: d.sevOk, ic: "ic-green", btn: "" }
+        }[it.severity] || { pill: "accent", lbl: d.sevInfo, ic: "ic-blue", btn: "" };
+
+        const fixBtnHtml = it.fixId && d.fixBtns[it.fixId]
+          ? `<button class="fix-btn ${sevMap.btn}" data-fix="${escAttr(it.fixId)}" data-arg="${escAttr(it.fixArg || "")}" type="button">${escHtml(d.fixBtns[it.fixId])}</button>`
+          : "";
+
+        return `<article class="issue-card ${escAttr(it.severity)}">
+          <div class="issue-top">
+            <span class="ic-sq ${sevMap.ic}" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                ${it.severity === "ok"
+                  ? '<polyline points="20 6 9 17 4 12"/>'
+                  : '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'}
+              </svg>
+            </span>
+            <div style="flex:1;min-width:0;">
+              <div class="issue-title-row">
+                <span class="issue-title">${escHtml(copy.t)}</span>
+                <span class="pill ${sevMap.pill} nodot" style="font-size:10.5px;padding:2.5px 8px;">${escHtml(sevMap.lbl)}</span>
+              </div>
+              ${it.evidence ? `<div class="issue-ev">${escHtml(it.evidence)}</div>` : ""}
+            </div>
+          </div>
+          <div class="issue-block">
+            <div><span class="issue-lbl">${escHtml(d.whyLbl)}</span><br/>${escHtml(copy.why)}</div>
+            ${copy.fix ? `<div style="border-top:0.5px solid var(--sep);padding-top:6px;"><span class="issue-lbl">${escHtml(d.fixLbl)}</span><br/>${escHtml(copy.fix).replace(/\n/g, "<br/>")}</div>` : ""}
+          </div>
+          ${fixBtnHtml}
+        </article>`;
+      }).join("");
+
+      list.querySelectorAll(".fix-btn").forEach(btn => {
+        btn.addEventListener("click", () => runFix(btn.dataset.fix, btn.dataset.arg, btn));
+      });
+
+      if (rep.topProcs && rep.topProcs.length) renderProcs(rep.topProcs);
+
+      // Modules disclosure
+      const mods = rep.modules || [];
+      const mw = document.getElementById("modsWrap");
+      if (mods.length) {
+        mw.innerHTML = mods.map(mo => {
+          const dupBadge = mo.maxDup >= 2
+            ? `<span class="pill danger nodot" style="font-size:10.5px;padding:2px 7px;">${mo.procCount} procs (${mo.maxDup}x)</span>`
+            : `<span class="chip">${mo.procCount} procs</span>`;
+          return `<div class="proc-row" style="padding:9px 0;">
+            <div class="proc-info">
+              <div class="proc-name">${escHtml(mo.name)}</div>
+              <div class="proc-meta">${escHtml(mo.id)} · ${escHtml(mo.ver || "")} · ${escHtml(mo.state)}</div>
+            </div>
+            <div class="proc-right">${dupBadge}</div>
+          </div>`;
+        }).join("");
+      }
+    }
+
+    async function runFix(fixId, arg, btnEl) {
+      if (btnEl) btnEl.disabled = true;
+      const res = await callBridge("runFix", fixId, arg || "");
+      if (btnEl) btnEl.disabled = false;
+      const d = L();
+      const tpl = d.fixMsgs[res.code];
+      const msg = typeof tpl === "function" ? tpl(res) : (tpl || res.detail || "OK");
+      showToast(msg);
+      if (res.ok && fixId !== "full_reboot") {
+        await pollLive(false);
+        if (lastDiag) runScan();
+      }
+    }
+
+    async function pollLive(forceRoot) {
+      if (busyScan) return;
+      const data = await callBridge("getLive", !!forceRoot);
+      if (data && !data.error) renderLive(data);
+    }
+
+    async function runScan() {
+      if (busyScan) return;
+      busyScan = true;
+      const btn = document.getElementById("btnScan");
+      btn.disabled = true;
+      document.getElementById("scanStatus").classList.add("show");
+      try {
+        const rep = await callBridge("runDiagnosis");
+        if (rep && rep.live) renderLive(rep.live);
+        if (rep) renderDiagnosis(rep);
+        document.getElementById("diagSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      } finally {
+        busyScan = false;
+        btn.disabled = false;
+        document.getElementById("scanStatus").classList.remove("show");
+      }
+    }
+
+    function updateLivePill() {
+      const p = document.getElementById("livePill");
+      p.textContent = liveEnabled ? L().liveOn : L().liveOff;
+      p.className = "pill click " + (liveEnabled ? "ok" : "warn");
+    }
+
+    function startTimer() {
+      if (liveTimer) clearInterval(liveTimer);
+      if (liveEnabled && appVisible) {
+        liveTimer = setInterval(() => pollLive(false), 2500);
+      }
+    }
+
+    function escHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escAttr(s) { return escHtml(s).replace(/'/g, "&#39;"); }
+
+    // Events
+    document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => {
+      curLang = b.dataset.lang;
+      localStorage.setItem("td_lang", curLang);
+      applyI18n();
+    }));
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const order = ["auto", "light", "dark"];
+      applyTheme(order[(order.indexOf(curTheme) + 1) % order.length], true);
+    });
+    document.getElementById("rootPill").addEventListener("click", async () => {
+      await pollLive(true);
+      showToast(lastLive && lastLive.root ? L().rootOn : L().rootOff);
+    });
+    document.getElementById("livePill").addEventListener("click", () => {
+      liveEnabled = !liveEnabled;
+      updateLivePill();
+      startTimer();
+    });
+    document.getElementById("btnScan").addEventListener("click", runScan);
+    document.getElementById("btnCoolBoost").addEventListener("click", e => runFix("cool_boost", "", e.currentTarget));
+    document.getElementById("btnResetClocks").addEventListener("click", e => runFix("reset_clocks", "", e.currentTarget));
+    document.getElementById("btnClearLogcat").addEventListener("click", e => runFix("clear_logcat", "", e.currentTarget));
+
+    const modal = document.getElementById("rebootModal");
+    document.getElementById("btnFullReboot").addEventListener("click", () => modal.classList.add("show"));
+    document.getElementById("rbCancel").addEventListener("click", () => modal.classList.remove("show"));
+    document.getElementById("rbConfirm").addEventListener("click", () => {
+      modal.classList.remove("show");
+      runFix("full_reboot", "", null);
+    });
+
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+        if (curTheme === "auto") applyTheme("auto", false);
+      });
+    }
+
+    applyTheme(curTheme, false);
+    applyI18n();
+    pollLive(true);
+    startTimer();
+  </script>
+</body>
+</html>

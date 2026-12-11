@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="vi" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Thermal Doctor v1.0.1 — iOS Liquid Glass Thermal Diagnosis · @huyzxr</title>
+  <meta name="description" content="Thermal Doctor Android APK (91 KB) by @huyzxr: iOS 18/26 Liquid Glass UI (Auto Light/Dark), live CPU/GPU/Battery monitor, 10-point overheating root-cause diagnosis & 1-tap safe fixes. Supports Root + Non-Root, 0% background drain." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+      --bg: #f5f5f7;
+      --mesh-1: rgba(0, 122, 255, 0.16);
+      --mesh-2: rgba(255, 94, 58, 0.13);
+      --mesh-3: rgba(175, 82, 222, 0.12);
+
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-sub: rgba(118, 118, 128, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-rim: rgba(255, 255, 255, 0.94);
+      --nav-bg: rgba(250, 250, 252, 0.74);
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 28px 70px rgba(15, 23, 42, 0.15), 0 4px 16px rgba(15, 23, 42, 0.06);
+
+      --label: #1d1d1f;
+      --label-2: rgba(29, 29, 31, 0.68);
+      --label-3: rgba(29, 29, 31, 0.44);
+      --sep: rgba(60, 60, 67, 0.14);
+      --seg-bg: rgba(118, 118, 128, 0.13);
+      --seg-thumb: #ffffff;
+      --seg-shadow: 0 2px 7px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+
+      --blue: #007aff;
+      --blue-soft: rgba(0, 122, 255, 0.12);
+      --green: #34c759;
+      --green-soft: rgba(52, 199, 89, 0.14);
+      --orange: #ff9500;
+      --orange-soft: rgba(255, 149, 0, 0.15);
+      --red: #ff3b30;
+      --red-soft: rgba(255, 59, 48, 0.13);
+      --purple: #af52de;
+
+      --grad-hero: linear-gradient(112deg, #007aff 0%, #5856d6 48%, #ff5e3a 100%);
+      --bezel-outer: linear-gradient(155deg, #d8d8de 0%, #9b9ba4 50%, #c8c8d0 100%);
+      --bezel-inner: #111114;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="auto"] {
+        --bg: #000000;
+        --mesh-1: rgba(10, 132, 255, 0.24);
+        --mesh-2: rgba(255, 94, 58, 0.18);
+        --mesh-3: rgba(191, 90, 242, 0.18);
+
+        --glass: rgba(28, 28, 32, 0.68);
+        --glass-strong: rgba(38, 38, 44, 0.80);
+        --glass-sub: rgba(120, 120, 128, 0.18);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --glass-rim: rgba(255, 255, 255, 0.20);
+        --nav-bg: rgba(20, 20, 24, 0.76);
+        --shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 32px 84px rgba(0, 0, 0, 0.76);
+
+        --label: #f5f5f7;
+        --label-2: rgba(235, 235, 245, 0.70);
+        --label-3: rgba(235, 235, 245, 0.42);
+        --sep: rgba(84, 84, 88, 0.56);
+        --seg-bg: rgba(118, 118, 128, 0.24);
+        --seg-thumb: rgba(99, 99, 106, 0.74);
+        --seg-shadow: 0 2px 8px rgba(0, 0, 0, 0.42), inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+
+        --blue: #0a84ff;
+        --blue-soft: rgba(10, 132, 255, 0.20);
+        --green: #30d158;
+        --green-soft: rgba(48, 209, 88, 0.18);
+        --orange: #ff9f0a;
+        --orange-soft: rgba(255, 159, 10, 0.20);
+        --red: #ff453a;
+        --red-soft: rgba(255, 69, 58, 0.20);
+        --purple: #bf5af2;
+
+        --grad-hero: linear-gradient(112deg, #40a9ff 0%, #8f8cff 48%, #ff7a59 100%);
+        --bezel-outer: linear-gradient(155deg, #52525a 0%, #242429 50%, #44444d 100%);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #000000;
+      --mesh-1: rgba(10, 132, 255, 0.24);
+      --mesh-2: rgba(255, 94, 58, 0.18);
+      --mesh-3: rgba(191, 90, 242, 0.18);
+
+      --glass: rgba(28, 28, 32, 0.68);
+      --glass-strong: rgba(38, 38, 44, 0.80);
+      --glass-sub: rgba(120, 120, 128, 0.18);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-rim: rgba(255, 255, 255, 0.20);
+      --nav-bg: rgba(20, 20, 24, 0.76);
+      --shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 32px 84px rgba(0, 0, 0, 0.76);
+
+      --label: #f5f5f7;
+      --label-2: rgba(235, 235, 245, 0.70);
+      --label-3: rgba(235, 235, 245, 0.42);
+      --sep: rgba(84, 84, 88, 0.56);
+      --seg-bg: rgba(118, 118, 128, 0.24);
+      --seg-thumb: rgba(99, 99, 106, 0.74);
+      --seg-shadow: 0 2px 8px rgba(0, 0, 0, 0.42), inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+
+      --blue: #0a84ff;
+      --blue-soft: rgba(10, 132, 255, 0.20);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.18);
+      --orange: #ff9f0a;
+      --orange-soft: rgba(255, 159, 10, 0.20);
+      --red: #ff453a;
+      --red-soft: rgba(255, 69, 58, 0.20);
+      --purple: #bf5af2;
+
+      --grad-hero: linear-gradient(112deg, #40a9ff 0%, #8f8cff 48%, #ff7a59 100%);
+      --bezel-outer: linear-gradient(155deg, #52525a 0%, #242429 50%, #44444d 100%);
+    }
+
+    :root[data-theme="light"] { color-scheme: light; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0; min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 560px at 14% -5%, var(--mesh-1), transparent 64%),
+        radial-gradient(760px 520px at 88% 8%, var(--mesh-2), transparent 62%),
+        radial-gradient(840px 540px at 50% 92%, var(--mesh-3), transparent 70%);
+      background-attachment: fixed;
+      color: var(--label);
+      font-family: var(--font-sans);
+      line-height: 1.52;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Navbar */
+    .nav-shell { position: sticky; top: 14px; z-index: 100; padding: 0 16px; margin-top: 14px; }
+    .nav-bar {
+      max-width: 1088px; margin: 0 auto; padding: 8px 10px 8px 14px; border-radius: 999px;
+      background: var(--nav-bg); backdrop-filter: blur(30px) saturate(195%); -webkit-backdrop-filter: blur(30px) saturate(195%);
+      border: 0.5px solid var(--glass-border); box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 720; letter-spacing: -0.02em; white-space: nowrap; }
+    .app-icon {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(145deg, #0a84ff 0%, #5e5ce6 52%, #ff5e3a 100%);
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 4px 14px rgba(10, 132, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 560; color: var(--label-2); }
+    .nav-links a:hover { color: var(--label); }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .seg-pill { display: inline-flex; align-items: center; background: var(--seg-bg); padding: 2.5px; border-radius: 999px; gap: 1px; }
+    .seg-pill button {
+      border: none; background: transparent; color: var(--label-2); padding: 5px 9px; border-radius: 999px;
+      font-family: inherit; font-size: 11.5px; font-weight: 650; cursor: pointer; transition: all 0.2s ease;
+    }
+    .seg-pill button.active { background: var(--seg-thumb); color: var(--label); box-shadow: var(--seg-shadow); }
+    .icon-pill-btn {
+      width: 32px; height: 32px; border: none; border-radius: 999px; background: var(--seg-bg); color: var(--label);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .nav-dl {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 650;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.30);
+    }
+
+    /* Hero */
+    .hero { padding: 62px 0 42px; text-align: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      background: var(--glass); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 0.5px solid var(--glass-border); box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+      font-size: 12.5px; font-weight: 620; color: var(--label-2); margin-bottom: 22px;
+    }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+    .hero h1 { margin: 0 auto 18px; max-width: 880px; font-size: clamp(34px, 5.8vw, 62px); font-weight: 780; letter-spacing: -0.04em; line-height: 1.07; }
+    .grad-text { background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-sub { margin: 0 auto 30px; max-width: 700px; font-size: clamp(15.5px, 2vw, 18.5px); color: var(--label-2); }
+    .hero-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 42px; }
+
+    .btn-apple {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px;
+      border-radius: 999px; font-size: 15px; font-weight: 650; letter-spacing: -0.015em;
+      border: 0.5px solid transparent; cursor: pointer; transition: transform 0.16s ease;
+    }
+    .btn-apple:active { transform: scale(0.97); }
+    .btn-apple.primary {
+      background: linear-gradient(180deg, #1b8cff 0%, var(--blue) 100%); color: #fff;
+      box-shadow: 0 10px 26px rgba(0, 122, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-apple.glass {
+      background: var(--glass); backdrop-filter: blur(24px) saturate(185%); -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border-color: var(--glass-border); color: var(--label); box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+    }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat-card {
+      background: var(--glass); backdrop-filter: blur(26px) saturate(185%); -webkit-backdrop-filter: blur(26px) saturate(185%);
+      border: 0.5px solid var(--glass-border); border-radius: 24px; box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+      padding: 18px 16px; text-align: left;
+    }
+    .stat-val { font-size: 22px; font-weight: 760; letter-spacing: -0.03em; margin-bottom: 4px; }
+    .stat-lbl { font-size: 12.5px; color: var(--label-2); line-height: 1.4; }
+
+    section.block { padding: 54px 0; }
+    .block-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+    .block-kicker { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 8px; }
+    .block-head h2 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 40px); font-weight: 760; letter-spacing: -0.035em; line-height: 1.12; }
+    .block-head p { margin: 0; font-size: 16px; color: var(--label-2); }
+
+    /* Interactive iPhone Showcase */
+    .showcase-grid { display: grid; grid-template-columns: minmax(320px, 412px) 1fr; gap: 36px; align-items: center; }
+    .iphone-frame {
+      margin: 0 auto; width: 100%; max-width: 404px; padding: 11px; border-radius: 54px;
+      background: var(--bezel-outer); box-shadow: var(--shadow-lg), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+    .iphone-screen {
+      background: #000; border-radius: 44px; overflow: hidden; position: relative; height: 760px;
+      border: 2px solid var(--bezel-inner);
+    }
+    .dynamic-island {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: 108px; height: 27px; border-radius: 999px; background: #09090b; z-index: 20;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: flex-end; padding-right: 9px; pointer-events: none;
+    }
+    .island-cam { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2a3b7a, #080b18 70%); }
+    .iphone-screen iframe { width: 100%; height: 100%; border: none; display: block; padding-top: 30px; background: var(--bg); }
+
+    .showcase-side { display: flex; flex-direction: column; gap: 14px; }
+    .glass-panel {
+      background: var(--glass); backdrop-filter: blur(28px) saturate(185%); -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 0.5px solid var(--glass-border); border-radius: 26px; box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+      padding: 20px 22px;
+    }
+    .callout-row { display: flex; align-items: flex-start; gap: 14px; }
+    .ic-sq {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; color: #fff; flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+    .ic-red { background: linear-gradient(145deg, #ff5e57, #ff3b30); }
+    .ic-orange { background: linear-gradient(145deg, #ffad33, #ff8800); }
+    .ic-green { background: linear-gradient(145deg, #4cd964, #28b84c); }
+    .ic-blue { background: linear-gradient(145deg, #2196ff, #007aff); }
+    .ic-purple { background: linear-gradient(145deg, #c66ef5, #9f42d4); }
+    .ic-teal { background: linear-gradient(145deg, #4dd0e1, #00a8c6); }
+    .ic-indigo { background: linear-gradient(145deg, #6e6ce8, #5856d6); }
+
+    .callout-row h3 { margin: 0 0 4px; font-size: 16px; font-weight: 680; letter-spacing: -0.02em; }
+    .callout-row p { margin: 0; font-size: 13.5px; color: var(--label-2); line-height: 1.48; }
+    .ctrl-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* Bento Grid */
+    .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .bento-card {
+      background: var(--glass); backdrop-filter: blur(28px) saturate(185%); -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 0.5px solid var(--glass-border); border-radius: 26px; box-shadow: var(--shadow), inset 0 1px 0 var(--glass-rim);
+      padding: 22px; display: flex; flex-direction: column; gap: 11px;
+      transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .bento-card:hover { transform: translateY(-3px); }
+    .bento-card h3 { margin: 0; font-size: 16.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .bento-card p { margin: 0; font-size: 13.5px; color: var(--label-2); line-height: 1.5; }
+    .bento-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .bento-tag { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 8px; background: var(--glass-sub); color: var(--label-2); }
+
+    /* Dual Mode Comparison */
+    .dual-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .check-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: var(--label-2); }
+    .check-list li { display: flex; align-items: flex-start; gap: 9px; }
+    .chk-dot { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; flex-shrink: 0; margin-top: 2px; }
+    .chk-dot.ok { background: var(--green-soft); color: var(--green); }
+    .chk-dot.blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* Install & Checksum */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+    .step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-size: 14px; font-weight: 750; display: grid; place-items: center; margin-bottom: 10px; }
+    .sha-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 20px; }
+    .sha-code { font-family: var(--font-mono); font-size: 12px; color: var(--label-2); word-break: break-all; }
+    .copy-btn { border: none; padding: 8px 14px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-family: inherit; font-size: 12.5px; font-weight: 650; cursor: pointer; }
+
+    .eco-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+
+    footer { padding: 36px 0 54px; border-top: 0.5px solid var(--sep); margin-top: 24px; font-size: 13px; color: var(--label-2); }
+    .foot-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .foot-links a:hover { color: var(--blue); }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .showcase-grid, .dual-grid, .eco-grid { grid-template-columns: 1fr; }
+      .bento-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .bento-grid, .steps-grid { grid-template-columns: 1fr; }
+      .nav-dl span { display: none; }
+      .iphone-screen { height: 690px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-shell">
+    <nav class="nav-bar">
+      <a class="nav-brand" href="#">
+        <span class="app-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+        </span>
+        <span>Thermal Doctor</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#demo" data-i18n="navDemo">Dùng thử</a>
+        <a href="#checks" data-i18n="navChecks">10 Lớp Quét</a>
+        <a href="#modes" data-i18n="navModes">Root &amp; An toàn</a>
+        <a href="#install" data-i18n="navInstall">Tải APK</a>
+      </div>
+
+      <div class="nav-right">
+        <div class="seg-pill">
+          <button class="lang-btn" data-lang="vi" type="button">VI</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="zh" type="button">中文</button>
+          <button class="lang-btn" data-lang="ru" type="button">RU</button>
+        </div>
+        <button id="btnTheme" class="icon-pill-btn" type="button" aria-label="Theme"></button>
+        <a class="nav-dl" href="https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.1/ThermalDoctor_v1.0.1_huyzxr.apk">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>v1.0.1</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span data-i18n="eyebrow">v1.0.1 · Ứng dụng Android (91 KB) · iOS 18/26 Liquid Glass · @huyzxr</span>
+      </div>
+      <h1>
+        <span data-i18n="heroT1">Bắt bệnh nóng máy tận gốc,</span><br />
+        <span class="grad-text" data-i18n="heroT2">sửa ngay trong 1 chạm.</span>
+      </h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        Giám sát trực tiếp nhiệt độ CPU/GPU/Vỏ/Pin, công suất Watt, xung nhịp từng cụm nhân và tự động quét 10 lớp nguyên nhân gây nóng (module trùng lặp, spam logcat, app ăn CPU, kẹt xung, thermal throttling) — không chạy nền, 0% hao pin.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-apple primary" href="https://github.com/huyzxr/Thermal-Doctor/releases/download/v1.0.1/ThermalDoctor_v1.0.1_huyzxr.apk">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="ctaDl">Tải APK v1.0.1 (91 KB)</span>
+        </a>
+        <a class="btn-apple glass" href="#demo" data-i18n="ctaDemo">Thử bắt lỗi nóng 92°C trực tiếp</a>
+        <a class="btn-apple glass" href="https://github.com/huyzxr/Thermal-Doctor" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--red);">10 Lớp Quét</div>
+          <div class="stat-lbl" data-i18n="st1">Tự tìm đúng thủ phạm gây nóng &amp; hướng dẫn cách sửa cụ thể</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--blue);">91 KB APK</div>
+          <div class="stat-lbl" data-i18n="st2">Thuần Android SDK, mở tức thì, không quảng cáo, không theo dõi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--green);">0% Chạy nền</div>
+          <div class="stat-lbl" data-i18n="st3">Chỉ đo khi mở app, tự dừng tức thì khi thu nhỏ để không gây nóng thêm</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" style="color:var(--purple);">Root + An toàn</div>
+          <div class="stat-lbl" data-i18n="st4">Hỗ trợ Root sâu (sửa 1 chạm) &amp; tự hạ chế độ An toàn nếu không Root</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DEMO -->
+    <section id="demo" class="block">
+      <div class="block-head">
+        <div class="block-kicker" data-i18n="demoK">TRẢI NGHIỆM BẮT LỖI TRỰC TIẾP</div>
+        <h2 data-i18n="demoT">Thử mô phỏng máy đang nóng 92°C → Sửa 1 chạm mát về 48°C</h2>
+        <p data-i18n="demoS">Bấm nút "Chẩn đoán nguyên nhân nóng máy (10 lớp)" bên trong khung iPhone, sau đó bấm "Dọn các bản trùng ngay" và xem biểu đồ nhiệt độ hạ xuống theo thời gian thực!</p>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="iphone-frame">
+          <div class="iphone-screen">
+            <div class="dynamic-island"><span class="island-cam"></span></div>
+            <iframe id="demoFrame" src="demo.html" title="Thermal Doctor Interactive iOS Liquid Glass Demo"></iframe>
+          </div>
+        </div>
+
+        <div class="showcase-side">
+          <div class="glass-panel ctrl-bar">
+            <div>
+              <strong style="font-size:15px;" data-i18n="scTitle">Kịch bản mô phỏng</strong>
+              <div style="font-size:12.5px;color:var(--label-2);" data-i18n="scSub">Đổi nhanh giữa tình huống nóng bất thường và máy khỏe mạnh</div>
+            </div>
+            <div class="seg-pill" id="scenarioSeg">
+              <button class="active" data-sc="overheat" type="button" data-i18n="scHot">Nóng 92°C</button>
+              <button data-sc="cool" type="button" data-i18n="scCool">Mát 49°C</button>
+            </div>
+          </div>
+
+          <div class="glass-panel ctrl-bar">
+            <div>
+              <strong style="font-size:15px;" data-i18n="thSyncT">Giao diện Sáng / Tối iOS</strong>
+              <div style="font-size:12.5px;color:var(--label-2);" data-i18n="thSyncS">Đồng bộ trực tiếp cả trang web lẫn app demo</div>
+            </div>
+            <div class="seg-pill" id="themeSeg">
+              <button data-theme-pick="auto" type="button" data-i18n="thAuto">Tự động</button>
+              <button data-theme-pick="light" type="button" data-i18n="thLight">Sáng</button>
+              <button data-theme-pick="dark" type="button" data-i18n="thDark">Tối</button>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="callout-row">
+              <span class="ic-sq ic-red" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+              <div>
+                <h3 data-i18n="hl1T">Bắt chính xác lỗi nhân bản Module khi Soft Reboot</h3>
+                <p data-i18n="hl1D">Quét toàn bộ /proc &amp; /data/adb/modules/* để phát hiện ngay các module bị chạy chồng nhiều bản (như COPG x12 gây nóng 94°C) và dọn sạch bản thừa trong 1 chạm.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel">
+            <div class="callout-row">
+              <span class="ic-sq ic-orange" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+              <div>
+                <h3 data-i18n="hl2T">Biểu đồ nhiệt độ &amp; Điểm sức khỏe nhiệt trực tiếp</h3>
+                <p data-i18n="hl2D">Theo dõi đường nhiệt CPU &amp; Pin theo thời gian thực cùng công suất Watt, xung từng cụm CPU và cảnh báo ngay khi GPU/CPU bị bóp xung.</p>
+              </div>
+            </div>
+          </div>
+
+          <a class="btn-apple glass" href="demo.html" target="_blank" rel="noopener" data-i18n="openDemo">Mở bản dùng thử toàn màn hình ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10-POINT DIAGNOSIS BENTO -->
+    <section id="checks" class="block">
+      <div class="block-head">
+        <div class="block-kicker" data-i18n="chkK">CHẨN ĐOÁN CHUYÊN SÂU</div>
+        <h2 data-i18n="chkT">10 lớp kiểm tra tự động — Bắt đúng bệnh, sửa đúng chỗ</h2>
+        <p data-i18n="chkS">Mọi nguyên nhân gây nóng phổ biến nhất trên Android Root lẫn máy thường đều được kiểm tra bằng dữ liệu phần cứng thực tế.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card">
+          <span class="ic-sq ic-red"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          <h3 data-i18n="b1T">1. Trùng lặp Daemon Module Root</h3>
+          <p data-i18n="b1D">Phát hiện module bị Soft Reboot làm chạy chồng nhiều bản cùng lúc (2x–20x), hiển thị đúng số tiến trình và nút dọn bản thừa giữ lại bản mới nhất.</p>
+          <div class="bento-tags"><span class="bento-tag">/proc/*/exe</span><span class="bento-tag">1-Tap Dedup</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="ic-sq ic-orange"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+          <h3 data-i18n="b2T">2. Bão Spam Logcat / dumpsys</h3>
+          <p data-i18n="b2D">Đo mật độ dòng logcat mỗi giây và chỉ đích danh thẻ gây bão (như dumpsys gọi 50–100 lần/giây) khiến system_server và logd quá tải.</p>
+          <div class="bento-tags"><span class="bento-tag">logcat -v epoch</span><span class="bento-tag">lines/sec</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="ic-sq ic-purple"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></span>
+          <h3 data-i18n="b3T">3. Ứng dụng &amp; system_server ăn CPU</h3>
+          <p data-i18n="b3D">Đo % CPU thực tế từng tiến trình, soi cả tên luồng nóng nhất bên trong system_server và hỗ trợ Buộc dừng an toàn app người dùng bất thường.</p>
+          <div class="bento-tags"><span class="bento-tag">top 1s delta</span><span class="bento-tag">Safe Force-Stop</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="ic-sq ic-blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg></span>
+          <h3 data-i18n="b4T">4. Thermal Throttling &amp; Kẹt Xung</h3>
+          <p data-i18n="b4D">Cảnh báo ngay khi GPU/CPU bị bóp trần xung (VD GPU 255/1100 MHz), hoặc bị kẹt performance governor, min_freq cao, GPU force_no_nap=1, idle_timer lớn.</p>
+          <div class="bento-tags"><span class="bento-tag">cpufreq</span><span class="bento-tag">kgsl-3d0</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="ic-sq ic-green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <h3 data-i18n="b5T">5. Bảo vệ Thermal &amp; Crash-Loop</h3>
+          <p data-i18n="b5D">Kiểm tra thermal-engine/thermal-service còn sống hay bị tắt mất, quét dmesg phát hiện dịch vụ init bị crash-loop liên tục gây nóng ngầm.</p>
+          <div class="bento-tags"><span class="bento-tag">thermal-engine</span><span class="bento-tag">dmesg</span></div>
+        </article>
+
+        <article class="bento-card">
+          <span class="ic-sq ic-teal"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <h3 data-i18n="b6T">6. ART/JIT, Nóng Sạc &amp; Xả Điện Cao</h3>
+          <p data-i18n="b6D">Phân biệt rõ nóng tạm do dex2oat/vừa khởi động lại, cảnh báo khi sạc nhanh quá nhiệt (có nhận diện module ép dòng sạc) hoặc dòng xả bất thường &gt;7W.</p>
+          <div class="bento-tags"><span class="bento-tag">dex2oat</span><span class="bento-tag">Power W/mA</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ROOT vs NON-ROOT -->
+    <section id="modes" class="block">
+      <div class="block-head">
+        <div class="block-kicker" data-i18n="mK">LINH HOẠT MỌI THIẾT BỊ</div>
+        <h2 data-i18n="mT">Tự nhận quyền Root — An toàn tuyệt đối nếu Không Root</h2>
+      </div>
+      <div class="dual-grid">
+        <div class="glass-panel">
+          <h3 style="margin:0;font-size:19px;color:var(--green);" data-i18n="mRootT">Chế độ Root (KernelSU / APatch / Magisk)</h3>
+          <ul class="check-list">
+            <li><span class="chk-dot ok">✓</span><span data-i18n="mr1">Đọc đầy đủ mọi cảm biến CPU từng cụm, GPU, vỏ máy (tz_shell), Pin &amp; Watt</span></li>
+            <li><span class="chk-dot ok">✓</span><span data-i18n="mr2">Chẩn đoán đủ 10 lớp: trùng lặp module, bão logcat/dumpsys, top % CPU, dmesg</span></li>
+            <li><span class="chk-dot ok">✓</span><span data-i18n="mr3">Mở khóa toàn bộ nút Sửa 1 chạm: Dọn bản trùng, Buộc dừng app, Đặt lại xung, Làm mát, Full Reboot</span></li>
+          </ul>
+        </div>
+        <div class="glass-panel">
+          <h3 style="margin:0;font-size:19px;color:var(--blue);" data-i18n="mSafeT">Chế độ An toàn (Không cần Root)</h3>
+          <ul class="check-list">
+            <li><span class="chk-dot blue">✓</span><span data-i18n="ms1">Đọc nhiệt độ Pin, điện áp, dòng xả mA &amp; công suất Watt thật từ BatteryManager</span></li>
+            <li><span class="chk-dot blue">✓</span><span data-i18n="ms2">Đọc trạng thái nhiệt &amp; Thermal Headroom chính chủ từ Android PowerManager</span></li>
+            <li><span class="chk-dot blue">✓</span><span data-i18n="ms3">Đọc RAM, uptime, cảm biến sysfs công khai &amp; đưa ra hướng dẫn hạ nhiệt an toàn</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL & CHECKSUM -->
+    <section id="install" class="block">
+      <div class="block-head">
+        <div class="block-kicker" data-i18n="iK">CÀI ĐẶT TRONG 10 GIÂY</div>
+        <h2 data-i18n="iT">Chỉ 91 KB — Cài thẳng như ứng dụng bình thường</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="glass-panel">
+          <div class="step-num">1</div>
+          <h3 style="margin:0 0 6px;font-size:16px;" data-i18n="s1T">Tải file APK v1.0.1</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--label-2);" data-i18n="s1D">Tải ThermalDoctor_v1.0.1_huyzxr.apk (91 KB) đã ký số chuẩn APK v2 + v3.</p>
+        </div>
+        <div class="glass-panel">
+          <div class="step-num">2</div>
+          <h3 style="margin:0 0 6px;font-size:16px;" data-i18n="s2T">Cài đặt &amp; Cấp Root (Tùy chọn)</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--label-2);" data-i18n="s2D">Mở app và cấp quyền Root trong KernelSU / APatch / Magisk để bật đủ 10 lớp chẩn đoán &amp; sửa 1 chạm.</p>
+        </div>
+        <div class="glass-panel">
+          <div class="step-num">3</div>
+          <h3 style="margin:0 0 6px;font-size:16px;" data-i18n="s3T">Bấm Chẩn đoán 10 lớp</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--label-2);" data-i18n="s3D">Xem rõ lý do máy nóng và bấm sửa ngay trong app. Thoát app là dừng hoàn toàn — 0% chạy nền.</p>
+        </div>
+      </div>
+
+      <div class="glass-panel sha-bar">
+        <div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--label-2);margin-bottom:3px;">SHA-256 · ThermalDoctor_v1.0.1_huyzxr.apk</div>
+          <div id="shaText" class="sha-code">155bae271491b0eab303331470a3cacb4270eb5363a228bbb146a977240d14a4</div>
+        </div>
+        <button id="btnCopySha" class="copy-btn" type="button" data-i18n="copySha">Sao chép SHA-256</button>
+      </div>
+
+      <div class="eco-grid">
+        <a class="glass-panel callout-row" href="https://huyzxr.github.io/RAM-Storage-Optimizer/" target="_blank" rel="noopener">
+          <span class="ic-sq ic-blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6"/></svg></span>
+          <div>
+            <h3>RAM &amp; Storage Optimizer ↗</h3>
+            <p data-i18n="eco1">Module tối ưu RAM (MGLRU), UFS 4.0, F2FS, TCP fq_codel &amp; Xóa ART 1 chạm giao diện iOS Liquid Glass.</p>
+          </div>
+        </a>
+        <a class="glass-panel callout-row" href="https://huyzxr.github.io/Snapdragon-Perf-Engine/" target="_blank" rel="noopener">
+          <span class="ic-sq ic-purple"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <div>
+            <h3>Snapdragon Perf &amp; Game Engine ↗</h3>
+            <p data-i18n="eco2">Module tối ưu FPS ổn định theo điểm ngọt Perf-per-Watt, GPU Adreno KGSL &amp; Auto Game Daemon.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-row">
+        <div>© 2026 <strong>@huyzxr</strong> · Thermal Doctor v1.0.1 · MIT License</div>
+        <div class="foot-links">
+          <a href="https://github.com/huyzxr/Thermal-Doctor" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/huyzxr/Thermal-Doctor/releases/tag/v1.0.1" target="_blank" rel="noopener">Release v1.0.1</a>
+          <a href="https://github.com/huyzxr/Thermal-Doctor/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          <a href="demo.html" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const I18N = {
+      vi: {
+        navDemo: "Dùng thử", navChecks: "10 Lớp Quét", navModes: "Root & An toàn", navInstall: "Tải APK",
+        eyebrow: "v1.0.1 · Ứng dụng Android (91 KB) · iOS 18/26 Liquid Glass · @huyzxr",
+        heroT1: "Bắt bệnh nóng máy tận gốc,", heroT2: "sửa ngay trong 1 chạm.",
+        heroSub: "Giám sát trực tiếp nhiệt độ CPU/GPU/Vỏ/Pin, công suất Watt, xung nhịp từng cụm nhân và tự động quét 10 lớp nguyên nhân gây nóng (module trùng lặp, spam logcat, app ăn CPU, kẹt xung, thermal throttling) — không chạy nền, 0% hao pin.",
+        ctaDl: "Tải APK v1.0.1 (91 KB)", ctaDemo: "Thử bắt lỗi nóng 92°C trực tiếp",
+        st1: "Tự tìm đúng thủ phạm gây nóng & hướng dẫn cách sửa cụ thể",
+        st2: "Thuần Android SDK, mở tức thì, không quảng cáo, không theo dõi",
+        st3: "Chỉ đo khi mở app, tự dừng tức thì khi thu nhỏ để không gây nóng thêm",
+        st4: "Hỗ trợ Root sâu (sửa 1 chạm) & tự hạ chế độ An toàn nếu không Root",
+        demoK: "TRẢI NGHIỆM BẮT LỖI TRỰC TIẾP",
+        demoT: "Thử mô phỏng máy đang nóng 92°C → Sửa 1 chạm mát về 48°C",
+        demoS: "Bấm nút \"Chẩn đoán nguyên nhân nóng máy (10 lớp)\" bên trong khung iPhone, sau đó bấm \"Dọn các bản trùng ngay\" và xem biểu đồ nhiệt độ hạ xuống theo thời gian thực!",
+        scTitle: "Kịch bản mô phỏng", scSub: "Đổi nhanh giữa tình huống nóng bất thường và máy khỏe mạnh",
+        scHot: "Nóng 92°C", scCool: "Mát 49°C",
+        thSyncT: "Giao diện Sáng / Tối iOS", thSyncS: "Đồng bộ trực tiếp cả trang web lẫn app demo",
+        thAuto: "Tự động", thLight: "Sáng", thDark: "Tối",
+        hl1T: "Bắt chính xác lỗi nhân bản Module khi Soft Reboot",
+        hl1D: "Quét toàn bộ /proc & /data/adb/modules/* để phát hiện ngay các module bị chạy chồng nhiều bản (như COPG x12 gây nóng 94°C) và dọn sạch bản thừa trong 1 chạm.",
+        hl2T: "Biểu đồ nhiệt độ & Điểm sức khỏe nhiệt trực tiếp",
+        hl2D: "Theo dõi đường nhiệt CPU & Pin theo thời gian thực cùng công suất Watt, xung từng cụm CPU và cảnh báo ngay khi GPU/CPU bị bóp xung.",
+        openDemo: "Mở bản dùng thử toàn màn hình ↗",
+        chkK: "CHẨN ĐOÁN CHUYÊN SÂU", chkT: "10 lớp kiểm tra tự động — Bắt đúng bệnh, sửa đúng chỗ",
+        chkS: "Mọi nguyên nhân gây nóng phổ biến nhất trên Android Root lẫn máy thường đều được kiểm tra bằng dữ liệu phần cứng thực tế.",
+        b1T: "1. Trùng lặp Daemon Module Root", b1D: "Phát hiện module bị Soft Reboot làm chạy chồng nhiều bản cùng lúc (2x–20x), hiển thị đúng số tiến trình và nút dọn bản thừa giữ lại bản mới nhất.",
+        b2T: "2. Bão Spam Logcat / dumpsys", b2D: "Đo mật độ dòng logcat mỗi giây và chỉ đích danh thẻ gây bão (như dumpsys gọi 50–100 lần/giây) khiến system_server và logd quá tải.",
+        b3T: "3. Ứng dụng & system_server ăn CPU", b3D: "Đo % CPU thực tế từng tiến trình, soi cả tên luồng nóng nhất bên trong system_server và hỗ trợ Buộc dừng an toàn app người dùng bất thường.",
+        b4T: "4. Thermal Throttling & Kẹt Xung", b4D: "Cảnh báo ngay khi GPU/CPU bị bóp trần xung (VD GPU 255/1100 MHz), hoặc bị kẹt performance governor, min_freq cao, GPU force_no_nap=1, idle_timer lớn.",
+        b5T: "5. Bảo vệ Thermal & Crash-Loop", b5D: "Kiểm tra thermal-engine/thermal-service còn sống hay bị tắt mất, quét dmesg phát hiện dịch vụ init bị crash-loop liên tục gây nóng ngầm.",
+        b6T: "6. ART/JIT, Nóng Sạc & Xả Điện Cao", b6D: "Phân biệt rõ nóng tạm do dex2oat/vừa khởi động lại, cảnh báo khi sạc nhanh quá nhiệt (có nhận diện module ép dòng sạc) hoặc dòng xả bất thường >7W.",
+        mK: "LINH HOẠT MỌI THIẾT BỊ", mT: "Tự nhận quyền Root — An toàn tuyệt đối nếu Không Root",
+        mRootT: "Chế độ Root (KernelSU / APatch / Magisk)",
+        mr1: "Đọc đầy đủ mọi cảm biến CPU từng cụm, GPU, vỏ máy (tz_shell), Pin & Watt",
+        mr2: "Chẩn đoán đủ 10 lớp: trùng lặp module, bão logcat/dumpsys, top % CPU, dmesg",
+        mr3: "Mở khóa toàn bộ nút Sửa 1 chạm: Dọn bản trùng, Buộc dừng app, Đặt lại xung, Làm mát, Full Reboot",
+        mSafeT: "Chế độ An toàn (Không cần Root)",
+        ms1: "Đọc nhiệt độ Pin, điện áp, dòng xả mA & công suất Watt thật từ BatteryManager",
+        ms2: "Đọc trạng thái nhiệt & Thermal Headroom chính chủ từ Android PowerManager",
+        ms3: "Đọc RAM, uptime, cảm biến sysfs công khai & đưa ra hướng dẫn hạ nhiệt an toàn",
+        iK: "CÀI ĐẶT TRONG 10 GIÂY", iT: "Chỉ 91 KB — Cài thẳng như ứng dụng bình thường",
+        s1T: "Tải file APK v1.0.1", s1D: "Tải ThermalDoctor_v1.0.1_huyzxr.apk (91 KB) đã ký số chuẩn APK v2 + v3.",
+        s2T: "Cài đặt & Cấp Root (Tùy chọn)", s2D: "Mở app và cấp quyền Root trong KernelSU / APatch / Magisk để bật đủ 10 lớp chẩn đoán & sửa 1 chạm.",
+        s3T: "Bấm Chẩn đoán 10 lớp", s3D: "Xem rõ lý do máy nóng và bấm sửa ngay trong app. Thoát app là dừng hoàn toàn — 0% chạy nền.",
+        copySha: "Sao chép SHA-256", copied: "Đã sao chép ✓",
+        eco1: "Module tối ưu RAM (MGLRU), UFS 4.0, F2FS, TCP fq_codel & Xóa ART 1 chạm giao diện iOS Liquid Glass.",
+        eco2: "Module tối ưu FPS ổn định theo điểm ngọt Perf-per-Watt, GPU Adreno KGSL & Auto Game Daemon."
+      },
+      en: {
+        navDemo: "Live Demo", navChecks: "10 Checks", navModes: "Root & Safe", navInstall: "Download",
+        eyebrow: "v1.0.1 · Native Android APK (91 KB) · iOS 18/26 Liquid Glass · @huyzxr",
+        heroT1: "Find why your phone overheats,", heroT2: "fix it in one tap.",
+        heroSub: "Live CPU/GPU/Skin/Battery telemetry, Wattage draw, per-cluster clocks, and an automated 10-point root-cause scanner (duplicate root daemons, logcat storms, runaway apps, stuck clocks, thermal throttling) — 0% background drain.",
+        ctaDl: "Download APK v1.0.1 (91 KB)", ctaDemo: "Try 92°C Live Overheat Demo",
+        st1: "Pinpoints the exact overheating culprit with step-by-step fixes",
+        st2: "Pure Android SDK, instant launch, zero ads, zero telemetry",
+        st3: "Only scans while open — pauses immediately on backgrounding",
+        st4: "Deep Root 1-tap fixes + graceful Non-Root Safe Mode fallback",
+        demoK: "INTERACTIVE CRISIS → FIX DEMO",
+        demoT: "Simulate a 92°C overheat → Fix in 1 tap down to 48°C",
+        demoS: "Tap \"Diagnose Overheating Root Cause (10 Checks)\" inside the iPhone frame, then tap \"Clean Duplicate Daemons\" and watch the live temperature curve cool down!",
+        scTitle: "Demo Scenario", scSub: "Switch between an active overheating crisis and a healthy cool phone",
+        scHot: "92°C Hot", scCool: "49°C Cool",
+        thSyncT: "iOS Light / Dark Theme", thSyncS: "Syncs both this landing page and the embedded app demo",
+        thAuto: "Auto", thLight: "Light", thDark: "Dark",
+        hl1T: "Catches Soft-Reboot Stacked Module Daemons",
+        hl1D: "Scans /proc & /data/adb/modules/* to spot stacked duplicate daemons (e.g. COPG x12 driving 94°C CPU) and deduplicates them safely in 1 tap.",
+        hl2T: "Real-Time Sparkline & Thermal Health Score",
+        hl2D: "Plots live CPU & Battery curves alongside live Wattage, 3-cluster frequencies, and instant red badges whenever CPU/GPU thermal throttling kicks in.",
+        openDemo: "Open Fullscreen Interactive Demo ↗",
+        chkK: "DEEP 10-POINT ENGINE", chkT: "10 automated hardware & OS checks — zero guesswork",
+        chkS: "Every common overheating cause across rooted and stock Android devices is verified against real kernel telemetry.",
+        b1T: "1. Duplicate Root Module Daemons", b1D: "Detects modules stacked 2x–20x by Soft Reboots, reports exact process counts, and offers 1-tap dedup keeping only the newest instance.",
+        b2T: "2. Logcat / dumpsys Storms", b2D: "Measures real lines/second throughput and exposes the spamming tag (like dumpsys polling 50–100x/s) hammering system_server & logd.",
+        b3T: "3. Runaway Apps & system_server", b3D: "Measures true live % CPU, identifies the hottest thread inside system_server, and offers safe 1-tap Force Stop for 3rd-party apps.",
+        b4T: "4. Thermal Throttling & Stuck Clocks", b4D: "Flags GPU/CPU thermal caps (e.g. 255/1100 MHz), stuck performance governor, pinned min_freq, GPU force_no_nap=1, or high idle_timer.",
+        b5T: "5. Thermal Daemon & Crash-Loops", b5D: "Verifies thermal-engine / thermal-service is alive and scans dmesg for native services repeatedly crash-looping under init.",
+        b6T: "6. ART/JIT, Charging Heat & Drain", b6D: "Distinguishes temporary dex2oat/post-boot warmth, warns on fast-charging heat overlap, and flags abnormal >7W idle battery drain.",
+        mK: "WORKS EVERYWHERE", mT: "Deep Root Power — Graceful Non-Root Safe Mode",
+        mRootT: "Root Mode (KernelSU / APatch / Magisk)",
+        mr1: "Full access to every CPU core sensor, GPU, skin (tz_shell), Battery & Wattage",
+        mr2: "All 10 deep checks: duplicate daemons, logcat storms, live top % CPU, dmesg",
+        mr3: "Unlocks all 1-tap safe fixes: Dedup daemons, Force Stop, Reset Clocks, Cool Boost, Full Reboot",
+        mSafeT: "Safe Mode (No Root Required)",
+        ms1: "Reads live Battery °C, Voltage, Current mA & Wattage from BatteryManager",
+        ms2: "Reads official Android Thermal Status & Thermal Headroom from PowerManager",
+        ms3: "Reads RAM, uptime, readable sysfs sensors & provides actionable cooling guidance",
+        iK: "10-SECOND INSTALL", iT: "Just 91 KB — Installs like any standard Android app",
+        s1T: "Download APK v1.0.1", s1D: "Grab ThermalDoctor_v1.0.1_huyzxr.apk (91 KB), signed with APK v2 + v3.",
+        s2T: "Install & Grant Root (Optional)", s2D: "Open the app and grant su in KernelSU / APatch / Magisk to unlock all 10 deep checks & 1-tap fixes.",
+        s3T: "Tap 10-Point Diagnose", s3D: "Review exact root causes and fix with 1 tap. Exit the app for guaranteed 0% background usage.",
+        copySha: "Copy SHA-256", copied: "Copied ✓",
+        eco1: "iOS Liquid Glass kernel RAM (MGLRU), UFS 4.0, F2FS, fq_codel TCP & 1-tap Clear ART module.",
+        eco2: "Snapdragon Perf-per-Watt Sweet-Spot, Adreno KGSL GPU & App-Aware Auto Game Daemon."
+      },
+      zh: {
+        navDemo: "在线体验", navChecks: "10项检测", navModes: "Root与安全模式", navInstall: "下载APK",
+        eyebrow: "v1.0.1 · 原生 Android APK (91 KB) · iOS 18/26 液态玻璃 · @huyzxr",
+        heroT1: "精准定位手机发热元凶，", heroT2: "一键安全降温修复。",
+        heroSub: "实时监测 CPU/GPU/机身/电池温度、功耗瓦数与多核频率，自动执行 10 项发热根因诊断（重复 Root 模块进程、Logcat 刷屏风暴、异常高载应用、锁频与高温降频）——0% 后台常驻。",
+        ctaDl: "下载 APK v1.0.1 (91 KB)", ctaDemo: "体验 92°C 高温一键修复演示",
+        st1: "精准定位发热元凶并给出清晰修复步骤",
+        st2: "纯原生 Android SDK，秒开无广告无追踪",
+        st3: "仅打开时采样，切后台立即暂停 0% 额外发热",
+        st4: "支持 Root 深度修复，无 Root 自动降级安全模式",
+        demoK: "实时交互演示",
+        demoT: "模拟 92°C 过热故障 → 一键修复回落至 48°C",
+        demoS: "点击 iPhone 中的“深度诊断发热原因（10项检测）”，再点击“一键清理重复进程”，实时观看温度曲线回落！",
+        scTitle: "演示场景", scSub: "在异常高温故障与清凉正常状态间切换",
+        scHot: "92°C 过热", scCool: "49°C 清凉",
+        thSyncT: "iOS 浅色 / 深色外观", thSyncS: "同时实时联动网页与内嵌 App 演示",
+        thAuto: "自动", thLight: "浅色", thDark: "深色",
+        hl1T: "精准捕获软重启导致的模块进程叠加",
+        hl1D: "深度扫描 /proc 与 /data/adb/modules/*，第一时间发现重复运行多份的守护进程并一键清理。",
+        hl2T: "实时温度曲线与温控健康评分",
+        hl2D: "同步绘制 CPU 与电池温度曲线、实时功耗瓦数、三丛集频率与降频预警。",
+        openDemo: "全屏打开交互演示 ↗",
+        chkK: "10项深度引擎", chkT: "10 层软硬件自动检测 — 拒绝盲猜",
+        chkS: "涵盖 Root 与非 Root Android 最常见的所有发热根因，用真实硬件数据说话。",
+        b1T: "1. Root 模块重复守护进程", b1D: "发现软重启导致的 2x–20x 进程叠加，显示精准数量并支持一键清理仅保留最新一份。",
+        b2T: "2. Logcat / dumpsys 刷屏风暴", b2D: "测算每秒日志吞吐并直指刷屏标签（如高频 dumpsys 轮询）。",
+        b3T: "3. 高载应用与 system_server", b3D: "实测各进程真实 CPU 占比与 system_server 热点线程，支持安全强停第三方异常应用。",
+        b4T: "4. 高温降频与频率卡高", b4D: "预警 GPU/CPU 降频上限，揪出 performance 调度、高 min_freq、GPU force_no_nap=1 与高 idle_timer。",
+        b5T: "5. 温控服务与崩溃循环检测", b5D: "核查 thermal-engine 是否被误关，扫描 dmesg 揪出 init 循环重启崩溃的底层服务。",
+        b6T: "6. ART/JIT、充电发热与异常功耗", b6D: "区分开机/dex2oat 正常短暂升温，预警快充叠加高温与异常 >7W 放电。",
+        mK: "全设备兼容", mT: "Root 深度诊断 — 无 Root 同样优雅可用",
+        mRootT: "Root 模式（KernelSU / APatch / Magisk）",
+        mr1: "完整读取多核 CPU、GPU、机身 (tz_shell)、电池温度与实时功耗",
+        mr2: "全 10 项深度扫描：重复模块、Logcat 风暴、实时进程占比与 dmesg",
+        mr3: "解锁全部一键修复：清理重复进程、强停应用、重置频率、快速降温、完整重启",
+        mSafeT: "安全模式（无需 Root）",
+        ms1: "通过 BatteryManager 读取真实电池温度、电压、电流 mA 与功耗 W",
+        ms2: "通过 PowerManager 读取系统温控状态与 Thermal Headroom",
+        ms3: "读取内存、运行时长、公开传感器并提供降温建议",
+        iK: "10秒安装", iT: "仅 91 KB — 像普通应用一样直接安装",
+        s1T: "下载 APK v1.0.1", s1D: "下载已使用 APK v2 + v3 签名的 ThermalDoctor_v1.0.1_huyzxr.apk (91 KB)。",
+        s2T: "安装并授权 Root（可选）", s2D: "打开应用并在 KernelSU / APatch / Magisk 中授权 Root 解锁全部 10 项检测与一键修复。",
+        s3T: "点击 10 项深度诊断", s3D: "查看精准发热原因并一键修复；退出即完全停止，0% 后台耗电。",
+        copySha: "复制 SHA-256", copied: "已复制 ✓",
+        eco1: "iOS 液态玻璃内核内存 (MGLRU)、UFS 4.0、F2FS、TCP fq_codel 与一键清除 ART 模块。",
+        eco2: "高通骁龙能效甜点稳帧、Adreno KGSL GPU 与游戏自动守护模块。"
+      },
+      ru: {
+        navDemo: "Демо", navChecks: "10 Проверок", navModes: "Root / Без Root", navInstall: "Скачать",
+        eyebrow: "v1.0.1 · Нативный Android APK (91 КБ) · iOS 18/26 Liquid Glass · @huyzxr",
+        heroT1: "Найдите причину перегрева,", heroT2: "исправьте в один клик.",
+        heroSub: "Мониторинг CPU/GPU/корпуса/батареи, мощности в Ваттах, частот всех кластеров и автоматическая 10-уровневая диагностика (дубли модулей, штормы logcat, тяжёлые приложения, застрявшие частоты) — 0% в фоне.",
+        ctaDl: "Скачать APK v1.0.1 (91 КБ)", ctaDemo: "Тест сценария перегрева 92°C",
+        st1: "Точно определяет виновника нагрева и даёт пошаговое решение",
+        st2: "Чистый Android SDK, мгновенный запуск, без рекламы и трекинга",
+        st3: "Работает только пока открыто — мгновенная пауза при сворачивании",
+        st4: "Глубокий Root-режим + безопасный режим без Root",
+        demoK: "ИНТЕРАКТИВНОЕ ДЕМО",
+        demoT: "Симуляция перегрева 92°C → Исправление до 48°C в 1 клик",
+        demoS: "Нажмите «Диагностика перегрева (10 проверок)» внутри iPhone, затем «Удалить дубли процессов» и смотрите, как падает график температуры!",
+        scTitle: "Сценарий демо", scSub: "Переключайтесь между перегревом и прохладной системой",
+        scHot: "92°C Нагрев", scCool: "49°C Норма",
+        thSyncT: "Светлая / Тёмная тема iOS", thSyncS: "Синхронизирует страницу и встроенное демо",
+        thAuto: "Авто", thLight: "Светлая", thDark: "Тёмная",
+        hl1T: "Ловит дубли модулей после Soft Reboot",
+        hl1D: "Сканирует /proc и /data/adb/modules/*, находит размножившиеся демоны (как COPG x12 при 94°C) и чистит лишние копии в 1 клик.",
+        hl2T: "Живой график и индекс теплового здоровья",
+        hl2D: "Строит кривые CPU и батареи в реальном времени с мощностью в Ваттах, частотами и индикацией троттлинга.",
+        openDemo: "Открыть демо на весь экран ↗",
+        chkK: "10-УРОВНЕВЫЙ СКАНЕР", chkT: "10 автоматических проверок — без догадок",
+        chkS: "Все частые причины перегрева проверяются по реальным метрикам ядра.",
+        b1T: "1. Дубли демонов Root-модулей", b1D: "Находит модули, размноженные 2x–20x после Soft Reboot, и удаляет дубли в 1 клик.",
+        b2T: "2. Штормы Logcat / dumpsys", b2D: "Измеряет скорость строк/с и указывает тег-спамер (например dumpsys 50–100 раз/с).",
+        b3T: "3. Тяжёлые приложения и system_server", b3D: "Измеряет точный % CPU, показывает горячий поток system_server и позволяет безопасно остановить приложение.",
+        b4T: "4. Троттлинг и застрявшие частоты", b4D: "Видит сброс частот GPU/CPU, зависший governor performance, высокий min_freq, force_no_nap=1 и idle_timer.",
+        b5T: "5. Защита Thermal и циклы сбоев", b5D: "Проверяет работу thermal-engine и ищет в dmesg падающие службы init.",
+        b6T: "6. ART/JIT, нагрев зарядки и разряд", b6D: "Отличает временный нагрев dex2oat/загрузки, предупреждает о перегреве зарядки и разряде >7W.",
+        mK: "ГИБКАЯ РАБОТА", mT: "Полная мощь Root — безопасная работа без Root",
+        mRootT: "Режим Root (KernelSU / APatch / Magisk)",
+        mr1: "Полный доступ ко всем датчикам ядер CPU, GPU, корпуса (tz_shell), батареи и Ватт",
+        mr2: "Все 10 проверок: дубли модулей, спам logcat, живой top % CPU, dmesg",
+        mr3: "Все исправления в 1 клик: очистка дублей, Force Stop, сброс частот, охлаждение, Full Reboot",
+        mSafeT: "Безопасный режим (Без Root)",
+        ms1: "Температура батареи, напряжение, ток mA и мощность W из BatteryManager",
+        ms2: "Официальный Android Thermal Status и Thermal Headroom из PowerManager",
+        ms3: "ОЗУ, uptime, доступные датчики sysfs и понятные советы по охлаждению",
+        iK: "УСТАНОВКА ЗА 10 СЕКУНД", iT: "Всего 91 КБ — ставится как обычное приложение",
+        s1T: "Скачайте APK v1.0.1", s1D: "Загрузите ThermalDoctor_v1.0.1_huyzxr.apk (91 КБ), подписан APK v2 + v3.",
+        s2T: "Установите и выдайте Root (Опция)", s2D: "Выдайте Root в KernelSU / APatch / Magisk для всех 10 проверок и исправлений в 1 клик.",
+        s3T: "Нажмите «Диагностика»", s3D: "Узнайте точную причину нагрева и исправьте её сразу. При выходе — 0% в фоне.",
+        copySha: "Копировать SHA-256", copied: "Скопировано ✓",
+        eco1: "Модуль оптимизации RAM (MGLRU), UFS 4.0, F2FS, TCP fq_codel и удаления ART в стиле iOS Liquid Glass.",
+        eco2: "Модуль Perf-per-Watt для Snapdragon, Adreno KGSL GPU и Auto Game Daemon."
+      }
+    };
+
+    const THEME_ICONS = {
+      auto: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>`,
+      light: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
+      dark: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>`
+    };
+
+    let curLang = (() => {
+      const s = localStorage.getItem("td_site_lang");
+      if (s && I18N[s]) return s;
+      const n = (navigator.language || "vi").toLowerCase();
+      if (n.startsWith("vi")) return "vi";
+      if (n.startsWith("zh")) return "zh";
+      if (n.startsWith("ru")) return "ru";
+      return "en";
+    })();
+    let curTheme = localStorage.getItem("td_site_theme") || "auto";
+    if (!THEME_ICONS[curTheme]) curTheme = "auto";
+    let curScenario = "overheat";
+
+    function syncFrame() {
+      const f = document.getElementById("demoFrame");
+      if (f && f.contentWindow) {
+        f.contentWindow.postMessage({ type: "setLang", lang: curLang }, "*");
+        f.contentWindow.postMessage({ type: "setTheme", theme: curTheme }, "*");
+      }
+    }
+
+    function applyTheme(t) {
+      curTheme = THEME_ICONS[t] ? t : "auto";
+      document.documentElement.setAttribute("data-theme", curTheme);
+      localStorage.setItem("td_site_theme", curTheme);
+      document.getElementById("btnTheme").innerHTML = THEME_ICONS[curTheme];
+      document.querySelectorAll("#themeSeg button").forEach(b => b.classList.toggle("active", b.dataset.themePick === curTheme));
+      syncFrame();
+    }
+
+    function applyLang(lang) {
+      if (!I18N[lang]) return;
+      curLang = lang;
+      localStorage.setItem("td_site_lang", lang);
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      const d = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (d[k] !== undefined) el.textContent = d[k];
+      });
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === curLang));
+      syncFrame();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const order = ["auto", "light", "dark"];
+      applyTheme(order[(order.indexOf(curTheme) + 1) % order.length]);
+    });
+    document.querySelectorAll("#themeSeg button").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.themePick)));
+    document.querySelectorAll("#scenarioSeg button").forEach(b => b.addEventListener("click", () => {
+      curScenario = b.dataset.sc;
+      document.querySelectorAll("#scenarioSeg button").forEach(x => x.classList.toggle("active", x.dataset.sc === curScenario));
+      const f = document.getElementById("demoFrame");
+      if (f && f.contentWindow) f.contentWindow.postMessage({ type: "setScenario", mode: curScenario }, "*");
+    }));
+
+    document.getElementById("btnCopySha").addEventListener("click", async () => {
+      const sha = document.getElementById("shaText").textContent.trim();
+      const btn = document.getElementById("btnCopySha");
+      try { await navigator.clipboard.writeText(sha); } catch (e) {}
+      btn.textContent = I18N[curLang].copied;
+      setTimeout(() => { btn.textContent = I18N[curLang].copySha; }, 1800);
+    });
+
+    document.getElementById("demoFrame").addEventListener("load", syncFrame);
+    applyTheme(curTheme);
+    applyLang(curLang);
+  </script>
+</body>
+</html>
